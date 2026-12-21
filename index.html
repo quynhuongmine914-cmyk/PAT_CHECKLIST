@@ -1049,12 +1049,12 @@
       }
 
       function normalizeAdminKey(raw) {
-        const cleaned = String(raw || '')
-          .normalize('NFD')
-          .replace(/[̀-ͯ]/g, '')
-          .trim()
-          .toLowerCase()
-          .replace(/@.*$/, '');
+  const cleaned = String(raw || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // <-- Dòng 685 trong index.html (bản v8)
+    .trim()
+    .toLowerCase()
+    .replace(/@.*$/, '');
         if (cleaned.includes('huong') || cleaned.includes('quynhhuong')) return 'huong.nguyen';
         if (cleaned.includes('vi.huynh') || cleaned === 'vi') return 'vi.huynh';
         return cleaned;
@@ -1317,7 +1317,8 @@
           const res = await fetch(csvUrl, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const text = await res.text();
-          const lines = text.split(/?
+          const lines = text.split(/
+?
 /).map((l) => l.trim()).filter(Boolean);
           const names = [];
           for (let i = 1; i < lines.length; i++) {
