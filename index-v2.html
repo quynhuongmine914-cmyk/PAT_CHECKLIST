@@ -1174,13 +1174,14 @@ Xuất
         try { storage.removeItem(key); } catch (_) { memoryStore.delete(key); }
       }
 
-      function normalizeAdminKey(raw) {
-        const cleaned = String(raw || '')
-          .normalize('NFD')
-          .replace(/[̀-ͯ]/g, '')
-          .trim()
-          .toLowerCase()
-          .replace(/@.*$/, '');
+     function normalizeAdminKey(raw) {
+  const cleaned = String(raw || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // <-- Dòng 685 trong index.html (bản v8)
+    .trim()
+    .toLowerCase()
+    .replace(/@.*$/, '');
+
         if (cleaned.includes('huong') || cleaned.includes('quynhhuong')) return 'huong.nguyen';
         if (cleaned.includes('vi.huynh') || cleaned === 'vi') return 'vi.huynh';
         return cleaned;
