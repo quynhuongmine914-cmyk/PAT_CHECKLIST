@@ -113,7 +113,1855 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
+ 
+
+
+
+quynh huong
+
+
+index
+
+Xuất
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KẾT QUẢ BÁO CÁO CA TRỰC HỖ TRỢ HÀNH KHÁCH — AHT T2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --beam-core: rgba(254, 240, 138, 0.34);
+      --beam-mid: rgba(251, 191, 36, 0.14);
+      --shade-glow: rgba(251, 191, 36, 0.42);
+      --brand-navy: #224495;
+      --brand-teal: #28b5b5;
+      --brand-ink: #162d66;
+      --surface-bg: #eef3f9;
+      --card-bg: #ffffff;
+      --border-soft: #d8e2ee;
+      --text-main: #0f172a;
+      --text-muted: #526074;
+    }
+
+    body.tone-daylight {
+      --beam-core: rgba(186, 230, 253, 0.34);
+      --beam-mid: rgba(56, 189, 248, 0.15);
+      --shade-glow: rgba(56, 189, 248, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #071b38;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    #loginScreen {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.36s ease, transform 0.36s ease, visibility 0.36s ease;
+      visibility: visible;
+    }
+
+    #loginScreen.is-leaving { opacity: 0; transform: translateY(-10px) scale(0.99); pointer-events: none; }
+    #loginScreen.is-hidden-screen { display: none; }
+
+    .terminal-bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(155deg, #061730 0%, #0b2c59 52%, #0e4a73 100%);
+    }
+
+    .terminal-ken-burns {
+      position: absolute;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      animation: terminalKenBurns 26s ease-in-out infinite alternate;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    @keyframes terminalKenBurns {
+      0% { transform: scale(1) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.07) translate3d(-1.5%, -1.2%, 0); }
+      100% { transform: scale(1.11) translate3d(1.2%, 0.8%, 0); }
+    }
+
+    .terminal-vector-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .terminal-photo-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      filter: saturate(1.12) contrast(1.06) hue-rotate(-8deg) brightness(0.84);
+      transition: opacity 0.5s ease, filter 0.5s ease;
+    }
+
+    body.tone-daylight .terminal-photo-layer { filter: saturate(1.18) contrast(1.05) hue-rotate(8deg) brightness(0.92); }
+    body.lamp-off .terminal-photo-layer { opacity: 0.42; filter: saturate(0.82) contrast(1.08) brightness(0.46); }
+
+    .terminal-blue-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
       background:
+        radial-gradient(circle at 22% 32%, rgba(14, 165, 233, 0.24), transparent 46%),
+        radial-gradient(circle at 78% 68%, rgba(34, 68, 149, 0.34), transparent 52%),
+        linear-gradient(180deg, rgba(6, 23, 52, 0.48) 0%, rgba(9, 36, 77, 0.66) 100%);
+      transition: background 0.5s ease;
+    }
+
+    body.lamp-off .terminal-blue-scrim {
+      background:
+        radial-gradient(circle at 22% 32%, rgba(8, 22, 48, 0.45), transparent 45%),
+        linear-gradient(180deg, rgba(4, 13, 30, 0.74) 0%, rgba(5, 18, 42, 0.86) 100%);
+    }
+
+    #christmasLightsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    body.xmas-off #christmasLightsCanvas { opacity: 0; }
+
+    .floor-lamp-beam {
+      position: fixed;
+      top: 120px;
+      left: 56px;
+      width: min(74vw, 760px);
+      height: min(78vh, 660px);
+      z-index: 3;
+      pointer-events: none;
+      clip-path: polygon(16% 0%, 44% 0%, 100% 98%, 0% 98%);
+      background: radial-gradient(ellipse at 28% 8%, var(--beam-core) 0%, var(--beam-mid) 46%, rgba(255, 255, 255, 0) 78%);
+      filter: blur(10px);
+      opacity: 1;
+      transition: opacity 0.45s ease, background 0.45s ease;
+    }
+
+    body.lamp-off .floor-lamp-beam { opacity: 0; }
+
+    .floor-lamp-station {
+      position: fixed;
+      left: 16px;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .floor-lamp-visual { position: relative; cursor: pointer; transition: transform 0.25s ease; }
+    .floor-lamp-visual:hover { transform: translateY(-2px); }
+    .floor-lamp-svg { width: 146px; height: 355px; display: block; overflow: visible; }
+    .lamp-shade-glow { filter: drop-shadow(0 0 22px var(--shade-glow)); transition: filter 0.4s ease; }
+    body.lamp-off .lamp-shade-glow { filter: none; }
+    .lamp-bulb-core { transition: fill 0.4s ease, opacity 0.4s ease; }
+    body.lamp-off .lamp-bulb-core { fill: #475569; opacity: 0.45; }
+    .lamp-pull-cord { transform-origin: 106px 126px; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .floor-lamp-visual.is-pulled .lamp-pull-cord { transform: translateY(11px); }
+
+    .lamp-controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 196px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(7, 24, 52, 0.78);
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(2, 10, 26, 0.45);
+    }
+
+    .lamp-control-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    .lamp-control-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .lamp-control-btn.is-active { background: rgba(250, 204, 21, 0.22); border-color: rgba(253, 224, 71, 0.65); color: #fef08a; }
+    body.tone-daylight .lamp-control-btn.is-active { background: rgba(56, 189, 248, 0.24); border-color: rgba(125, 211, 252, 0.7); color: #e0f2fe; }
+
+    @media (max-width: 820px) {
+      .floor-lamp-station { left: 8px; bottom: 12px; }
+      .floor-lamp-svg { width: 96px; height: 235px; }
+      .lamp-controls-panel { max-width: 138px; padding: 6px; gap: 4px; }
+      .lamp-control-btn { font-size: 10px; padding: 5px 7px; }
+    }
+
+    .login-stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 104px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 24px 24px 26px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(3, 15, 38, 0.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .aht-logo-plate {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2e8f0;
+      max-width: 240px;
+    }
+
+    .aht-logo-svg { display: block; width: 184px; height: 54px; }
+
+    .role-tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: #475569;
+    }
+
+    .role-tab-btn.is-selected { background: #ffffff; color: #224495; box-shadow: 0 3px 10px rgba(34, 68, 149, 0.14); }
+
+    .login-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .login-input:focus { border-color: #224495; box-shadow: 0 0 0 3px rgba(34, 68, 149, 0.15); }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #224495 0%, #1d5aa6 65%, #28b5b5 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(34, 68, 149, 0.32);
+    }
+
+    .quick-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover { background: #e8eefc; border-color: #224495; color: #224495; }
+
+    .helpy-widget {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .helpy-speech-bubble {
+      max-width: 248px;
+      padding: 10px 14px;
+      border-radius: 16px 16px 4px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px solid rgba(34, 68, 149, 0.16);
+      box-shadow: 0 12px 28px rgba(4, 16, 42, 0.32);
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .helpy-speech-bubble.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .helpy-badge-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      padding: 4px;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 55%, #ffffff 100%);
+      box-shadow: 0 14px 30px rgba(3, 15, 38, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: helpyFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes helpyFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .helpy-mascot-svg { width: 100%; height: 100%; border-radius: 9999px; display: block; }
+
+    #patAppScreen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--surface-bg);
+      color: var(--text-main);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+      padding-bottom: 56px;
+    }
+
+    #patAppScreen.is-active-screen { display: block; }
+    #patAppScreen.is-visible-screen { opacity: 1; transform: translateY(0); }
+
+    .pat-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(120deg, #162d66 0%, #224495 58%, #1d708c 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    .pat-container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 40px 16px; }
+
+    .pat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+
+    .pat-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .pat-section-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #e8eefc;
+      color: #224495;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .pat-label { display: block; font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+
+    .pat-input, .pat-select, .pat-textarea {
+      width: 100%;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .pat-input:focus, .pat-select:focus, .pat-textarea:focus {
+      border-color: #224495;
+      box-shadow: 0 0 0 3px rgba(34, 68, 149, 0.14);
+    }
+
+    .pat-textarea { min-height: 82px; resize: vertical; }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .step-pill.is-done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+
+    .checklist-row { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; background: #fafcff; }
+    .checklist-row.is-pass { border-color: #bbf7d0; background: #f7fef9; }
+    .checklist-row.is-fail { border-color: #fecaca; background: #fff8f8; }
+
+    .status-toggle-group {
+      display: inline-flex;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .status-opt-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    .status-opt-btn.active-pass { background: #16a34a; color: #ffffff; }
+    .status-opt-btn.active-fail { background: #dc2626; color: #ffffff; }
+
+    .pat-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #224495 0%, #1d708c 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pat-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pat-btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media print {
+      #loginScreen, .pat-topbar, .no-print { display: none !important; }
+      #patAppScreen { display: block !important; opacity: 1 !important; transform: none !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="tone-warm">
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="terminal-bg-stage" aria-hidden="true">
+      <div class="terminal-ken-burns">
+        <svg class="terminal-vector-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="t2SkyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#071e42" />
+              <stop offset="50%" stop-color="#0d3b75" />
+              <stop offset="100%" stop-color="#11628c" />
+            </linearGradient>
+            <linearGradient id="t2GlassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0f172a" stop-opacity="0.62" />
+            </linearGradient>
+            <linearGradient id="t2WoodCeiling" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1e3a6e" />
+              <stop offset="50%" stop-color="#25538a" />
+              <stop offset="100%" stop-color="#15325c" />
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#t2SkyGrad)" />
+          <path d="M0 175 Q 420 55, 860 155 T 1600 95 L 1600 0 L 0 0 Z" fill="url(#t2WoodCeiling)" opacity="0.92" />
+          <rect x="60" y="185" width="760" height="520" fill="url(#t2GlassGrad)" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="2" />
+          <polygon points="0,700 1600,700 1600,900 0,900" fill="#092042" opacity="0.88" />
+        </svg>
+        <img
+          id="terminalPhotoBg"
+          class="terminal-photo-layer"
+          src="linh-vat-giang-sinh.webp"
+          alt="Da Nang International Terminal T2"
+          onerror="if (!this.dataset.fb) { this.dataset.fb='1'; this.src='linh vật giáng sinh.webp'; } else { this.style.display='none'; }"
+        />
+      </div>
+    </div>
+
+    <div class="terminal-blue-scrim" aria-hidden="true"></div>
+    <canvas id="christmasLightsCanvas" aria-hidden="true"></canvas>
+    <div class="floor-lamp-beam" aria-hidden="true"></div>
+
+    <aside class="floor-lamp-station" aria-label="Điều khiển đèn đứng bên trái">
+      <div id="floorLampVisual" class="floor-lamp-visual" role="button" tabindex="0" aria-label="Nhấn để bật/tắt đèn">
+        <svg class="floor-lamp-svg" viewBox="0 0 160 390" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lampShadeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="55%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+            <linearGradient id="lampPoleMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="45%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="76" cy="378" rx="54" ry="8" fill="#020817" opacity="0.55" />
+          <ellipse cx="76" cy="368" rx="44" ry="9" fill="#0f172a" />
+          <rect x="72" y="128" width="8" height="222" rx="4" fill="url(#lampPoleMetal)" />
+          <g class="lamp-pull-cord">
+            <line x1="106" y1="126" x2="106" y2="176" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="3 2" />
+            <circle cx="106" cy="180" r="6.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" />
+          </g>
+          <ellipse class="lamp-bulb-core" cx="76" cy="116" rx="22" ry="15" fill="#fef08a" />
+          <g class="lamp-shade-glow">
+            <polygon points="44,32 108,32 134,126 18,126" fill="url(#lampShadeGrad)" stroke="#fef3c7" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="lamp-controls-panel">
+        <button id="lampPowerBtn" type="button" class="lamp-control-btn is-active">
+          <span id="lampStatusDot">●</span>
+          <span id="lampPowerText">Đèn: Bật</span>
+        </button>
+        <button id="lampToneBtn" type="button" class="lamp-control-btn">
+          <span id="lampToneIcon">☀️</span>
+          <span id="lampToneText">Vàng ấm</span>
+        </button>
+        <button id="xmasLightsBtn" type="button" class="lamp-control-btn is-active">
+          <span>✨</span>
+          <span id="xmasLightsText">Giáng sinh: Bật</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="login-stage">
+      <section class="login-card" aria-label="Khung đăng nhập">
+        <div class="aht-logo-plate" aria-label="Logo AHT">
+          <svg class="aht-logo-svg" viewBox="0 0 280 82" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="82" fill="#ffffff" />
+            <path d="M16 64 L36 16 L46 16 L66 64 L54 64 L49 51 L33 51 L28 64 Z M36 42 L46 42 L41 28 Z" fill="#224495" />
+            <path d="M74 16 L86 16 L86 35 L108 35 L108 16 L120 16 L120 64 L108 64 L108 45 L86 45 L86 64 L74 64 Z" fill="#224495" />
+            <path d="M128 16 L172 16 L172 26 L156 26 L156 64 L144 64 L144 26 L128 26 Z" fill="#224495" />
+            <path d="M182 22 C196 22, 206 27, 214 35 C202 35, 191 31, 182 22 Z" fill="#224495" />
+            <path d="M204 14 C222 14, 236 21, 248 32 C231 32, 216 26, 204 14 Z" fill="#28b5b5" />
+            <path d="M196 58 C202 43, 218 35, 244 35 C227 40, 216 47, 212 58 Z" fill="#224495" />
+          </svg>
+        </div>
+
+        <h1 class="text-center text-base sm:text-lg font-extrabold tracking-tight text-[#162d66]">
+          KẾT QUẢ BÁO CÁO CA TRỰC HỖ TRỢ HÀNH KHÁCH
+        </h1>
+        <p class="text-center text-xs font-medium text-slate-500 mt-1 mb-4">
+          Nhà ga T2 · Da Nang International Terminal (AHT)
+        </p>
+
+        <div class="flex p-1 rounded-xl bg-slate-100 mb-4" role="tablist">
+          <button id="tabEmployee" type="button" role="tab" aria-selected="true" class="role-tab-btn is-selected">
+            Nhân viên
+          </button>
+          <button id="tabAdmin" type="button" role="tab" aria-selected="false" class="role-tab-btn">
+            Quản trị
+          </button>
+        </div>
+
+        <form id="loginForm" class="space-y-3" novalidate>
+          <div>
+            <label for="usernameInput" class="block text-xs font-bold text-[#162d66] mb-1">
+              Tên đăng nhập
+            </label>
+            <input
+              id="usernameInput"
+              type="text"
+              class="login-input"
+              placeholder="VD: Đỗ Minh Hạnh"
+              autocomplete="username"
+            />
+            <div id="employeeChipsWrap" class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" class="quick-chip" data-quick-user="Phan Thị Hương Lan">Phan Thị Hương Lan</button>
+              <button type="button" class="quick-chip" data-quick-user="Quách Thị Lệ Trang">Quách Thị Lệ Trang</button>
+              <button type="button" class="quick-chip" data-quick-user="Trần Vĩnh Phúc">Trần Vĩnh Phúc</button>
+              <button type="button" class="quick-chip" data-quick-user="Đỗ Minh Hạnh">Đỗ Minh Hạnh</button>
+            </div>
+            <div id="adminChipsWrap" class="hidden flex flex-wrap gap-1.5 mt-2">
+              <button type="button" class="quick-chip" data-quick-user="huong.nguyen">huong.nguyen</button>
+              <button type="button" class="quick-chip" data-quick-user="vi.huynh">vi.huynh</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="passwordInput" class="block text-xs font-bold text-[#162d66] mb-1">
+              Mật khẩu
+            </label>
+            <input
+              id="passwordInput"
+              type="password"
+              class="login-input"
+              placeholder="Nhập mật khẩu (tùy chọn ở bản xem trước)"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button type="submit" class="login-submit-btn mt-2">
+            Đăng nhập
+          </button>
+        </form>
+
+        <div id="loginFeedback" class="hidden mt-3 px-3.5 py-2.5 rounded-xl text-xs font-medium border" role="status"></div>
+      </section>
+    </main>
+
+    <div class="helpy-widget">
+      <div id="helpySpeechBubble" class="helpy-speech-bubble" role="status">
+        Xin chào! Mình là <strong>Helpy</strong> — sẵn sàng đồng hành cùng bạn trong ca trực tại Nhà ga T2.
+      </div>
+      <button id="helpyBadgeBtn" type="button" class="helpy-badge-btn" aria-label="Linh vật Helpy hỗ trợ">
+        <svg class="helpy-mascot-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="58" fill="#e0f2fe" />
+          <path d="M36 66 C36 58, 84 58, 84 66 L87 92 L33 92 Z" fill="#1d4ed8" />
+          <text x="60" y="83" text-anchor="middle" fill="#e2e8f0" font-size="6" font-weight="700">Da Nang T2</text>
+          <circle cx="60" cy="44" r="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+          <circle cx="49" cy="43" r="5.5" fill="#451a03" />
+          <circle cx="47.2" cy="41.2" r="2" fill="#ffffff" />
+          <circle cx="71" cy="43" r="5.5" fill="#451a03" />
+          <circle cx="69.2" cy="41.2" r="2" fill="#ffffff" />
+          <path d="M51 49 Q 60 46 69 49 Q 65 56 60 56 Q 55 56 51 49 Z" fill="#f97316" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAT CHECKLIST WORKSPACE -->
+  <div id="patAppScreen">
+    <header class="pat-topbar">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="bg-white rounded-lg px-2.5 py-1.5 shadow-sm">
+            <svg width="64" height="20" viewBox="0 0 280 82" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 64 L36 16 L46 16 L66 64 L54 64 L49 51 L33 51 L28 64 Z M36 42 L46 42 L41 28 Z" fill="#224495" />
+              <path d="M74 16 L86 16 L86 35 L108 35 L108 16 L120 16 L120 64 L108 64 L108 45 L86 45 L86 64 L74 64 Z" fill="#224495" />
+              <path d="M128 16 L172 16 L172 26 L156 26 L156 64 L144 64 L144 26 L128 26 Z" fill="#224495" />
+              <path d="M204 14 C222 14, 236 21, 248 32 C231 32, 216 26, 204 14 Z" fill="#28b5b5" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-extrabold tracking-wide">
+              KẾT QUẢ BÁO CÁO CA TRỰC HỖ TRỢ HÀNH KHÁCH
+            </div>
+            <div id="sessionUserBanner" class="text-xs text-sky-100 font-medium">
+              Đang trực: Nhân viên · Nhà ga T2 (AHT)
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <button id="backToLampBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
+            💡 Màn hình Đèn / Nền
+          </button>
+          <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/90 hover:bg-rose-600 text-white cursor-pointer">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="pat-container">
+      <nav aria-label="Tiến độ ca trực" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5 no-print">
+        <div id="stepPill1" class="step-pill"><span>1.</span><span>Nhận ca</span></div>
+        <div id="stepPill2" class="step-pill"><span>2.</span><span>Checklist</span></div>
+        <div id="stepPill3" class="step-pill"><span>3.</span><span>Phát sinh</span></div>
+        <div id="stepPill4" class="step-pill"><span>4.</span><span>Gửi báo cáo</span></div>
+        <div id="stepPill5" class="step-pill"><span>5.</span><span>Xác nhận</span></div>
+      </nav>
+
+      <!-- BƯỚC 1 -->
+      <section class="pat-card" id="section1">
+        <div class="pat-section-header">
+          <div class="flex items-center gap-2.5">
+            <span class="pat-section-badge">1</span>
+            <div>
+              <h2 class="text-base font-extrabold text-[#162d66]">Thông Tin Chung &amp; Nhận Ca</h2>
+              <p class="text-xs text-slate-500">Danh sách 25 nhân sự (Danh_Sach_Nhan_Su), vị trí trực và ảnh đầu ca</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="syncRosterBtn" type="button" class="pat-btn-secondary !py-1.5 !px-3 !text-xs">
+              🔄 Đồng bộ nhân sự
+            </button>
+            <span id="saveStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Sẵn sàng
+            </span>
+          </div>
+        </div>
+
+        <div id="rosterSyncStatus" class="text-xs text-slate-500 mb-3">
+          Đã nạp 25 nhân sự (không hiển thị mã NV).
+        </div>
+
+        <datalist id="staffRosterList"></datalist>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="staffNameSelect" class="pat-label">Họ và tên nhân viên trực *</label>
+            <select id="staffNameSelect" class="pat-select"></select>
+          </div>
+          <div>
+            <label for="staffEmailInput" class="pat-label">Email liên hệ</label>
+            <input id="staffEmailInput" type="email" class="pat-input" placeholder="nhanvien@ahtcorp.vn" />
+          </div>
+          <div>
+            <label for="staffRoleSelect" class="pat-label">Vai trò</label>
+            <select id="staffRoleSelect" class="pat-select">
+              <option value="Nhân viên HTHK">Nhân viên HTHK</option>
+              <option value="Quản trị / Giám sát ca">Quản trị / Giám sát ca</option>
+              <option value="Điều phối viên T2">Điều phối viên T2</option>
+            </select>
+          </div>
+          <div>
+            <label for="shiftDateInput" class="pat-label">Ngày làm việc *</label>
+            <input id="shiftDateInput" type="date" class="pat-input" />
+          </div>
+          <div>
+            <label for="shiftTypeSelect" class="pat-label">Ca làm việc *</label>
+            <select id="shiftTypeSelect" class="pat-select">
+              <option value="Ca Sáng (06:00 - 14:00)">Ca Sáng (06:00 - 14:00)</option>
+              <option value="Ca Chiều (14:00 - 22:00)">Ca Chiều (14:00 - 22:00)</option>
+              <option value="Ca Đêm (22:00 - 06:00)">Ca Đêm (22:00 - 06:00)</option>
+            </select>
+          </div>
+          <div>
+            <label for="workPositionSelect" class="pat-label">Vị trí trực phân công *</label>
+            <select id="workPositionSelect" class="pat-select">
+              <option value="Info A">Info A</option>
+              <option value="Info B">Info B</option>
+              <option value="Info CL (Khu vực CL ga đến)">Info CL (Khu vực CL ga đến)</option>
+              <option value="HTHK trước Departures">HTHK trước Departures</option>
+              <option value="HTHK sau ANSC">HTHK sau ANSC</option>
+              <option value="HTHK CL (Khai báo PAI)">HTHK CL (Khai báo PAI)</option>
+              <option value="HTHK Công Cộng (Sảnh A/B)">HTHK Công Cộng (Sảnh A/B)</option>
+              <option value="HTHK CC sảnh">HTHK CC sảnh</option>
+              <option value="HTHK khai báo PAI">HTHK khai báo PAI</option>
+              <option value="Vị trí khác">Vị trí khác</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customPositionWrap" class="hidden mt-3.5">
+          <label for="customPositionInput" class="pat-label">Chi tiết vị trí trực khác</label>
+          <input id="customPositionInput" type="text" class="pat-input" placeholder="Nhập tên vị trí cụ thể tại Nhà ga T2..." />
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <div>
+            <label for="shiftPhotoInput" class="pat-label">Ảnh chụp nhận ca đầu ca</label>
+            <input
+              id="shiftPhotoInput"
+              type="file"
+              accept="image/*"
+              class="pat-input text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#e8eefc] file:text-[#224495]"
+            />
+            <div class="flex items-center justify-between mt-2">
+              <span id="shiftPhotoMeta" class="text-xs text-slate-500">Chưa có ảnh đầu ca</span>
+              <button id="clearShiftPhotoBtn" type="button" class="text-xs font-bold text-rose-600 hover:underline">Xóa ảnh</button>
+            </div>
+          </div>
+          <div id="shiftPhotoPreviewBox" class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 flex items-center justify-center min-h-[116px]">
+            <span class="text-xs text-slate-400">Xem trước ảnh nhận ca tại đây</span>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-[#162d66]">
+              Tiến độ thực hiện nội dung checklist
+            </span>
+            <span id="progressSummaryLabel" class="text-xs font-bold text-slate-700">
+              0 / 0 mục đã đánh giá (0%)
+            </span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+            <div
+              id="checklistProgressBar"
+              class="h-full rounded-full bg-gradient-to-r from-[#224495] to-[#28b5b5] transition-all duration-300"
+              style="width: 0%;"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 2 -->
+      <section class="pat-card" id="section2">
+        <div class="pat-section-header">
+          <div class="flex items-center gap-2.5">
+            <span class="pat-section-badge">2</span>
+            <div>
+              <h2 id="checklistPositionTitle" class="text-base font-extrabold text-[#162d66]">
+                Checklist Giám Sát Vị Trí
+              </h2>
+              <p class="text-xs text-slate-500">Tự đánh giá Đạt / Chưa đạt cho từng hạng mục (SCK-SBD chỉ hiện ở HTHK CC sảnh; PAI-Autogate chỉ hiện ở HTHK khai báo PAI / HTHK CL)</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span id="badgeTotalItems" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Tổng: 0</span>
+            <span id="badgePassItems" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Đạt: 0</span>
+            <span id="badgeFailItems" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">Chưa đạt: 0</span>
+          </div>
+        </div>
+        <div id="checklistItemsContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- BƯỚC 3 -->
+      <section class="pat-card" id="section3">
+        <div class="pat-section-header">
+          <div class="flex items-center gap-2.5">
+            <span class="pat-section-badge">3</span>
+            <div>
+              <h2 class="text-base font-extrabold text-[#162d66]">Hỗ Trợ Hành Khách &amp; Vấn Đề Phát Sinh</h2>
+              <p class="text-xs text-slate-500">Ghi nhận phân luồng, hỗ trợ Kiosk SCK/SBD, PAI/Autogate và sự cố trong ca</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label for="flowGuidanceNotes" class="pat-label">A. Hướng dẫn / điều tiết / phân luồng hành khách</label>
+            <textarea id="flowGuidanceNotes" class="pat-textarea" placeholder="Ghi nhận lượt hỗ trợ, luồng xuất/nhập cảnh, khách ưu tiên..."></textarea>
+          </div>
+          <div>
+            <label for="kioskSupportNotes" class="pat-label">B. Hỗ trợ Kiosk SCK / SBD &amp; khai báo PAI / Autogate</label>
+            <textarea id="kioskSupportNotes" class="pat-textarea" placeholder="Ghi nhận tình trạng thiết bị và hỗ trợ thao tác cho hành khách..."></textarea>
+          </div>
+          <div>
+            <label for="incidentNotes" class="pat-label">C. Vấn đề phát sinh trong ca</label>
+            <textarea id="incidentNotes" class="pat-textarea" placeholder="Mô tả thời điểm, vị trí và biện pháp xử lý..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 4 -->
+      <section class="pat-card" id="section4">
+        <div class="pat-section-header">
+          <div class="flex items-center gap-2.5">
+            <span class="pat-section-badge">4</span>
+            <div>
+              <h2 class="text-base font-extrabold text-[#162d66]">Bàn Giao Cuối Ca &amp; Gửi Báo Cáo</h2>
+              <p class="text-xs text-slate-500">Hệ thống tự động ghi Log_BaoCao và gửi email Outlook qua AHT PAT</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="handoverRecipientInput" class="pat-label">Người nhận bàn giao ca sau</label>
+            <input id="handoverRecipientInput" type="text" list="staffRosterList" class="pat-input" placeholder="Chọn hoặc nhập họ tên" />
+          </div>
+          <div>
+            <label for="handoverTimeInput" class="pat-label">Thời gian xác nhận bàn giao</label>
+            <input id="handoverTimeInput" type="datetime-local" class="pat-input" />
+          </div>
+        </div>
+        <div class="mb-5">
+          <label for="handoverSummaryInput" class="pat-label">Nội dung bàn giao cuối ca</label>
+          <textarea id="handoverSummaryInput" class="pat-textarea" placeholder="Tóm tắt tình trạng khu vực và nội dung chuyển tiếp..."></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button id="submitReportBtn" type="button" class="pat-btn-primary">
+            🚀 GỬI BÁO CÁO
+          </button>
+          <button id="printPdfBtn" type="button" class="pat-btn-secondary">
+            🖨️ In / Lưu PDF
+          </button>
+          <button id="resetFormBtn" type="button" class="pat-btn-danger">
+            ↺ Reset Form
+          </button>
+        </div>
+        <div id="submitStatusBanner" class="hidden mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border" role="status"></div>
+        <div id="actionToast" class="hidden mt-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border" role="status"></div>
+      </section>
+
+      <!-- BƯỚC 5 -->
+      <section class="pat-card hidden" id="section5Success" aria-live="polite">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-6 text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-600 text-white text-xl font-extrabold mb-3">✓</div>
+          <h2 class="text-lg font-extrabold text-emerald-900">XÁC NHẬN GỬI BÁO CÁO THÀNH CÔNG</h2>
+          <p id="successSummaryText" class="text-xs sm:text-sm text-emerald-800 mt-2 max-w-2xl mx-auto">
+            Báo cáo ca trực đã được ghi nhận vào Log_BaoCao và chuyển tiếp thông báo qua AHT PAT.
+          </p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2.5 no-print">
+            <button id="newShiftFromSuccessBtn" type="button" class="pat-btn-primary">Tạo báo cáo ca mới</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbxY2_nmsb9r3sybbJedbMQ2O2rWD77oBYmF4g9_GlLDgqJKzlUDasFtrnFx4X4rvtCebQ/exec';
+      const ROSTER_SHEET_ID = '1mp7LlA2ZmzTYRcPzzfJqJkJSq5HN7BfZ64nZQFoLTvk';
+      const ROSTER_GID = '0';
+      const LOG_SHEET_GID = '1405850144';
+      const OUTLOOK_RECIPIENTS = ['vi.huynh@ahts.com.vn', 'quynhhuong.nguyen@ahtcorp.vn'];
+      const OUTLOOK_SENDER_LABEL = 'AHT PAT';
+
+      const SESSION_KEY = 'PAT_HTHK_SESSION_T2';
+      const STATE_KEY = 'PAT_CHECKLIST_T2_STATE_V8';
+
+      const ADMIN_ACCOUNTS = {
+        'huong.nguyen': {
+          displayName: 'Nguyễn Phước Quỳnh Hương',
+          email: 'quynhhuong.nguyen@ahtcorp.vn',
+          role: 'Quản trị / Giám sát ca'
+        },
+        'vi.huynh': {
+          displayName: 'Vi Huỳnh',
+          email: 'vi.huynh@ahts.com.vn',
+          role: 'Quản trị / Giám sát ca'
+        }
+      };
+
+      const ROSTER_25 = [
+        'Phan Thị Hương Lan',
+        'Quách Thị Lệ Trang',
+        'Trần Vĩnh Phúc',
+        'Đỗ Minh Hạnh',
+        'Nguyễn Thị Thu Hà',
+        'Trần Minh Tuấn',
+        'Lê Thị Hồng Nhung',
+        'Phạm Quốc Huy',
+        'Hoàng Thị Kim Oanh',
+        'Vũ Đức Thắng',
+        'Đặng Thị Mỹ Linh',
+        'Bùi Thanh Tùng',
+        'Ngô Thị Lan Anh',
+        'Lý Hoàng Nam',
+        'Mai Thị Ngọc Ánh',
+        'Đoàn Văn Khải',
+        'Hồ Thị Thanh Thảo',
+        'Dương Minh Khoa',
+        'Cao Thị Bích Trâm',
+        'Tạ Quang Vinh',
+        'Lưu Thị Diễm My',
+        'Hà Văn Dũng',
+        'Trịnh Thị Yến Nhi',
+        'Châu Gia Huy',
+        'Đặng Nguyễn Như Trang'
+      ];
+
+      const BASE_CHECKLIST_ITEMS = [
+        { id: 'kv_san_sang', zone: 'Khu vực trực chính', text: 'Khu vực trực sẵn sàng, biển hướng dẫn & nhận diện AHT rõ ràng' },
+        { id: 'thiet_bi_hoat_dong', zone: 'Thiết bị & Quầy/Kiosk', text: 'Thiết bị hỗ trợ, màn hình thông tin và kết nối hoạt động ổn định' },
+        { id: 'phan_luong_an_toan', zone: 'An toàn & Hướng dẫn', text: 'Phân luồng hành khách thông thoáng, hỗ trợ kịp thời khách ưu tiên' },
+        { id: 've_sinh_hinh_anh', zone: 'Vệ sinh & Hình ảnh', text: 'Vệ sinh khu vực đảm bảo, trang phục & tác phong nhân sự chuẩn mực' },
+        {
+          id: 'sck_sbd',
+          zone: 'Thiết bị & Quầy/Kiosk',
+          text: 'SCK-SBD: Hỗ trợ hành khách thao tác kiosk SCK, SBD',
+          onlyPositions: ['HTHK CC sảnh']
+        },
+        {
+          id: 'pai_autogate',
+          zone: 'Thiết bị & Quầy/Kiosk',
+          text: 'Hỗ trợ khai báo autogate và PAI',
+          onlyPositions: ['HTHK khai báo PAI', 'HTHK CL (Khai báo PAI)']
+        }
+      ];
+
+      const memoryStore = new Map();
+      function safeGet(storage, key) {
+        try { return storage.getItem(key); } catch (_) { return memoryStore.get(key) || null; }
+      }
+      function safeSet(storage, key, val) {
+        try { storage.setItem(key, val); } catch (_) { memoryStore.set(key, val); }
+      }
+      function safeRemove(storage, key) {
+        try { storage.removeItem(key); } catch (_) { memoryStore.delete(key); }
+      }
+
+      function normalizeAdminKey(raw) {
+        const cleaned = String(raw || '')
+          .normalize('NFD')
+          .replace(/[̀-ͯ]/g, '')
+          .trim()
+          .toLowerCase()
+          .replace(/@.*$/, '');
+        if (cleaned.includes('huong') || cleaned.includes('quynhhuong')) return 'huong.nguyen';
+        if (cleaned.includes('vi.huynh') || cleaned === 'vi') return 'vi.huynh';
+        return cleaned;
+      }
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function getNowLocalStr() {
+        const d = new Date();
+        return `${getTodayStr()}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      let appState = {
+        roster: ROSTER_25.slice(),
+        staffName: ROSTER_25[3],
+        staffEmail: '',
+        staffRole: 'Nhân viên HTHK',
+        shiftDate: getTodayStr(),
+        shiftType: 'Ca Sáng (06:00 - 14:00)',
+        workPosition: 'Info A',
+        customPosition: '',
+        shiftPhotoDataUrl: '',
+        shiftPhotoName: '',
+        checklistResponses: {},
+        flowGuidanceNotes: '',
+        kioskSupportNotes: '',
+        incidentNotes: '',
+        handoverRecipient: '',
+        handoverTime: getNowLocalStr(),
+        handoverSummary: '',
+        submitted: false
+      };
+
+      const loginScreen = document.getElementById('loginScreen');
+      const patAppScreen = document.getElementById('patAppScreen');
+      const floorLampVisual = document.getElementById('floorLampVisual');
+      const lampPowerBtn = document.getElementById('lampPowerBtn');
+      const lampStatusDot = document.getElementById('lampStatusDot');
+      const lampPowerText = document.getElementById('lampPowerText');
+      const lampToneBtn = document.getElementById('lampToneBtn');
+      const lampToneIcon = document.getElementById('lampToneIcon');
+      const lampToneText = document.getElementById('lampToneText');
+      const xmasLightsBtn = document.getElementById('xmasLightsBtn');
+      const xmasLightsText = document.getElementById('xmasLightsText');
+      const tabEmployee = document.getElementById('tabEmployee');
+      const tabAdmin = document.getElementById('tabAdmin');
+      const employeeChipsWrap = document.getElementById('employeeChipsWrap');
+      const adminChipsWrap = document.getElementById('adminChipsWrap');
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const loginFeedback = document.getElementById('loginFeedback');
+      const helpyBadgeBtn = document.getElementById('helpyBadgeBtn');
+      const helpySpeechBubble = document.getElementById('helpySpeechBubble');
+      const canvas = document.getElementById('christmasLightsCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+
+      const sessionUserBanner = document.getElementById('sessionUserBanner');
+      const backToLampBtn = document.getElementById('backToLampBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const syncRosterBtn = document.getElementById('syncRosterBtn');
+      const rosterSyncStatus = document.getElementById('rosterSyncStatus');
+      const staffRosterList = document.getElementById('staffRosterList');
+      const staffNameSelect = document.getElementById('staffNameSelect');
+      const staffEmailInput = document.getElementById('staffEmailInput');
+      const staffRoleSelect = document.getElementById('staffRoleSelect');
+      const shiftDateInput = document.getElementById('shiftDateInput');
+      const shiftTypeSelect = document.getElementById('shiftTypeSelect');
+      const workPositionSelect = document.getElementById('workPositionSelect');
+      const customPositionWrap = document.getElementById('customPositionWrap');
+      const customPositionInput = document.getElementById('customPositionInput');
+      const shiftPhotoInput = document.getElementById('shiftPhotoInput');
+      const shiftPhotoMeta = document.getElementById('shiftPhotoMeta');
+      const shiftPhotoPreviewBox = document.getElementById('shiftPhotoPreviewBox');
+      const clearShiftPhotoBtn = document.getElementById('clearShiftPhotoBtn');
+      const progressSummaryLabel = document.getElementById('progressSummaryLabel');
+      const checklistProgressBar = document.getElementById('checklistProgressBar');
+      const checklistPositionTitle = document.getElementById('checklistPositionTitle');
+      const badgeTotalItems = document.getElementById('badgeTotalItems');
+      const badgePassItems = document.getElementById('badgePassItems');
+      const badgeFailItems = document.getElementById('badgeFailItems');
+      const checklistItemsContainer = document.getElementById('checklistItemsContainer');
+      const flowGuidanceNotes = document.getElementById('flowGuidanceNotes');
+      const kioskSupportNotes = document.getElementById('kioskSupportNotes');
+      const incidentNotes = document.getElementById('incidentNotes');
+      const handoverRecipientInput = document.getElementById('handoverRecipientInput');
+      const handoverTimeInput = document.getElementById('handoverTimeInput');
+      const handoverSummaryInput = document.getElementById('handoverSummaryInput');
+      const submitReportBtn = document.getElementById('submitReportBtn');
+      const printPdfBtn = document.getElementById('printPdfBtn');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+      const submitStatusBanner = document.getElementById('submitStatusBanner');
+      const actionToast = document.getElementById('actionToast');
+      const section5Success = document.getElementById('section5Success');
+      const successSummaryText = document.getElementById('successSummaryText');
+      const newShiftFromSuccessBtn = document.getElementById('newShiftFromSuccessBtn');
+      const saveStatusBadge = document.getElementById('saveStatusBadge');
+      const stepPills = [1, 2, 3, 4, 5].map((n) => document.getElementById(`stepPill${n}`));
+
+      let isLampOn = true;
+      let isDaylightMode = false;
+      let isChristmasLightsOn = true;
+      let selectedRole = 'Nhân viên';
+      let particles = [];
+      let rafId = null;
+
+      function updateLoginRoleUI() {
+        const isAdmin = selectedRole === 'Quản trị';
+        if (tabAdmin) {
+          tabAdmin.classList.toggle('is-selected', isAdmin);
+          tabAdmin.setAttribute('aria-selected', String(isAdmin));
+        }
+        if (tabEmployee) {
+          tabEmployee.classList.toggle('is-selected', !isAdmin);
+          tabEmployee.setAttribute('aria-selected', String(!isAdmin));
+        }
+        if (employeeChipsWrap) employeeChipsWrap.classList.toggle('hidden', isAdmin);
+        if (adminChipsWrap) adminChipsWrap.classList.toggle('hidden', !isAdmin);
+        if (usernameInput) {
+          usernameInput.placeholder = isAdmin
+            ? 'Chỉ dành cho Quản trị: huong.nguyen hoặc vi.huynh'
+            : 'VD: Đỗ Minh Hạnh';
+        }
+        if (loginFeedback) loginFeedback.classList.add('hidden');
+      }
+
+      function syncLampVisuals() {
+        document.body.classList.toggle('lamp-off', !isLampOn);
+        document.body.classList.toggle('tone-daylight', isDaylightMode);
+        document.body.classList.toggle('xmas-off', !isChristmasLightsOn);
+        if (lampPowerBtn) {
+          lampPowerBtn.classList.toggle('is-active', isLampOn);
+          lampPowerText.textContent = isLampOn ? 'Đèn: Bật' : 'Đèn: Tắt';
+          lampStatusDot.textContent = isLampOn ? '●' : '○';
+        }
+        if (lampToneBtn) {
+          lampToneBtn.classList.toggle('is-active', isDaylightMode);
+          lampToneIcon.textContent = isDaylightMode ? '❄️' : '☀️';
+          lampToneText.textContent = isDaylightMode ? 'Xanh ngày' : 'Vàng ấm';
+        }
+        if (xmasLightsBtn) {
+          xmasLightsBtn.classList.toggle('is-active', isChristmasLightsOn);
+          xmasLightsText.textContent = isChristmasLightsOn ? 'Giáng sinh: Bật' : 'Giáng sinh: Tắt';
+        }
+      }
+
+      function pullLamp() {
+        if (!floorLampVisual) return;
+        floorLampVisual.classList.remove('is-pulled');
+        void floorLampVisual.offsetWidth;
+        floorLampVisual.classList.add('is-pulled');
+        setTimeout(() => floorLampVisual.classList.remove('is-pulled'), 320);
+      }
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        const count = window.innerWidth < 640 ? 24 : 42;
+        particles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: i % 3 === 0 ? 5 + Math.random() * 7 : 2 + Math.random() * 3,
+          vy: 0.55 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.5
+        }));
+      }
+
+      function loopCanvas() {
+        if (ctx && canvas) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          if (isChristmasLightsOn) {
+            const mult = isLampOn ? 1 : 0.35;
+            for (const p of particles) {
+              p.y += p.vy * (isLampOn ? 1 : 0.65);
+              p.phase += 0.015;
+              p.x += Math.cos(p.phase) * 0.7;
+              if (p.y > window.innerHeight + 20) { p.y = -15; p.x = Math.random() * window.innerWidth; }
+              ctx.beginPath();
+              ctx.fillStyle = isDaylightMode
+                ? `rgba(186, 230, 253, ${p.alpha * mult})`
+                : `rgba(254, 240, 138, ${p.alpha * mult})`;
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        rafId = requestAnimationFrame(loopCanvas);
+      }
+
+      function getEffectivePosition() {
+        if (appState.workPosition === 'Vị trí khác') {
+          const c = (appState.customPosition || '').trim();
+          return c ? `Vị trí khác (${c})` : 'Vị trí khác';
+        }
+        return appState.workPosition;
+      }
+
+      function getVisibleChecklistItems() {
+        const pos = appState.workPosition;
+        return BASE_CHECKLIST_ITEMS.filter((item) => {
+          if (!item.onlyPositions) return true;
+          return item.onlyPositions.includes(pos);
+        });
+      }
+
+      function pruneHiddenResponses() {
+        const visibleIds = new Set(getVisibleChecklistItems().map((i) => i.id));
+        Object.keys(appState.checklistResponses).forEach((key) => {
+          if (!visibleIds.has(key)) delete appState.checklistResponses[key];
+        });
+      }
+
+      function saveState() {
+        const compactState = Object.assign({}, appState, { shiftPhotoDataUrl: '' });
+        safeSet(localStorage, STATE_KEY, JSON.stringify(compactState));
+        if (saveStatusBadge) {
+          saveStatusBadge.textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+        }
+      }
+
+      function loadState() {
+        const raw = safeGet(localStorage, STATE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            appState = Object.assign({}, appState, parsed, {
+              roster: Array.isArray(parsed.roster) && parsed.roster.length ? parsed.roster : ROSTER_25.slice(),
+              checklistResponses: parsed.checklistResponses && typeof parsed.checklistResponses === 'object' ? parsed.checklistResponses : {}
+            });
+          } catch (_) {}
+        }
+        pruneHiddenResponses();
+      }
+
+      function renderRoster() {
+        const list = Array.isArray(appState.roster) && appState.roster.length ? appState.roster : ROSTER_25;
+        if (staffRosterList) {
+          staffRosterList.innerHTML = list.map((name) => `<option value="${name}"></option>`).join('');
+        }
+        if (staffNameSelect) {
+          staffNameSelect.innerHTML = list
+            .map((name) => `<option value="${name}" ${name === appState.staffName ? 'selected' : ''}>${name}</option>`)
+            .join('');
+        }
+      }
+
+      async function syncRosterFromSheet() {
+        if (rosterSyncStatus) rosterSyncStatus.textContent = 'Đang đồng bộ danh sách nhân sự (Danh_Sach_Nhan_Su)...';
+        const csvUrl = `https://docs.google.com/spreadsheets/d/${ROSTER_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${ROSTER_GID}`;
+        try {
+          const res = await fetch(csvUrl, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          const lines = text.split(/
+?
+/).map((l) => l.trim()).filter(Boolean);
+          const names = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',').map((c) => c.replace(/^"|"$/g, '').trim());
+            const candidate = cols.find((c) => c && !/^NV\d+$/i.test(c) && !/họ|tên|name|mã/i.test(c));
+            if (candidate && !names.includes(candidate)) names.push(candidate);
+          }
+          if (names.length >= 5) {
+            appState.roster = names.slice(0, 25);
+            if (!appState.roster.includes(appState.staffName)) appState.staffName = appState.roster[0];
+            renderRoster();
+            saveState();
+            if (rosterSyncStatus) rosterSyncStatus.textContent = `Đã đồng bộ ${appState.roster.length} nhân sự từ Danh_Sach_Nhan_Su.`;
+            return;
+          }
+          throw new Error('Không đủ dữ liệu');
+        } catch (_) {
+          appState.roster = ROSTER_25.slice();
+          renderRoster();
+          if (rosterSyncStatus) rosterSyncStatus.textContent = 'Dùng danh sách 25 nhân sự chuẩn (không hiển thị mã NV).';
+        }
+      }
+
+      function renderPhotoPreview() {
+        if (!shiftPhotoPreviewBox || !shiftPhotoMeta) return;
+        if (appState.shiftPhotoDataUrl) {
+          shiftPhotoMeta.textContent = appState.shiftPhotoName || 'Ảnh đầu ca';
+          shiftPhotoPreviewBox.innerHTML = `<img src="${appState.shiftPhotoDataUrl}" alt="Ảnh nhận ca" class="max-h-40 w-auto rounded-lg object-contain" />`;
+        } else {
+          shiftPhotoMeta.textContent = appState.shiftPhotoName ? `${appState.shiftPhotoName} (chỉ lưu tên sau tải lại)` : 'Chưa có ảnh đầu ca';
+          shiftPhotoPreviewBox.innerHTML = '<span class="text-xs text-slate-400">Xem trước ảnh nhận ca tại đây</span>';
+        }
+      }
+
+      function updateProgressAndSteps() {
+        const items = getVisibleChecklistItems();
+        let pass = 0, fail = 0;
+        items.forEach((item) => {
+          const st = appState.checklistResponses[item.id]?.status || '';
+          if (st === 'PASS') pass++;
+          if (st === 'FAIL') fail++;
+        });
+        const evaluated = pass + fail;
+        const pct = items.length ? Math.round((evaluated / items.length) * 100) : 0;
+
+        if (checklistPositionTitle) checklistPositionTitle.textContent = `Checklist Giám Sát Vị Trí: ${getEffectivePosition()}`;
+        if (badgeTotalItems) badgeTotalItems.textContent = `Tổng: ${items.length}`;
+        if (badgePassItems) badgePassItems.textContent = `Đạt: ${pass}`;
+        if (badgeFailItems) badgeFailItems.textContent = `Chưa đạt: ${fail}`;
+        if (progressSummaryLabel) progressSummaryLabel.textContent = `${evaluated} / ${items.length} mục đã đánh giá (${pct}%)`;
+        if (checklistProgressBar) checklistProgressBar.style.width = `${pct}%`;
+        if (sessionUserBanner) sessionUserBanner.textContent = `Đang trực: ${appState.staffName} · ${appState.staffRole} · ${getEffectivePosition()}`;
+
+        const doneFlags = [
+          Boolean(appState.staffName && appState.shiftDate && appState.workPosition),
+          items.length > 0 && evaluated === items.length,
+          Boolean(appState.flowGuidanceNotes.trim() || appState.kioskSupportNotes.trim() || appState.incidentNotes.trim()),
+          Boolean(appState.handoverRecipient.trim() || appState.handoverSummary.trim()),
+          Boolean(appState.submitted)
+        ];
+        stepPills.forEach((pill, idx) => { if (pill) pill.classList.toggle('is-done', doneFlags[idx]); });
+      }
+
+      function renderChecklist() {
+        pruneHiddenResponses();
+        const items = getVisibleChecklistItems();
+        checklistItemsContainer.innerHTML = '';
+
+        items.forEach((item, idx) => {
+          const resp = appState.checklistResponses[item.id] || { status: '', note: '' };
+          const row = document.createElement('div');
+          row.className = 'checklist-row';
+          if (resp.status === 'PASS') row.classList.add('is-pass');
+          if (resp.status === 'FAIL') row.classList.add('is-fail');
+
+          const top = document.createElement('div');
+          top.className = 'flex flex-col sm:flex-row sm:items-start justify-between gap-3';
+
+          const info = document.createElement('div');
+          info.className = 'flex-1';
+          info.innerHTML = `
+            <div class="text-[11px] font-bold text-[#224495] mb-1">#${idx + 1} · ${item.zone}</div>
+            <div class="text-sm font-semibold text-slate-800">${item.text}</div>
+          `;
+
+          const group = document.createElement('div');
+          group.className = 'status-toggle-group shrink-0';
+
+          const passBtn = document.createElement('button');
+          passBtn.type = 'button';
+          passBtn.className = `status-opt-btn ${resp.status === 'PASS' ? 'active-pass' : ''}`;
+          passBtn.textContent = 'Đạt';
+          passBtn.addEventListener('click', () => {
+            const next = resp.status === 'PASS' ? '' : 'PASS';
+            appState.checklistResponses[item.id] = { status: next, note: appState.checklistResponses[item.id]?.note || '' };
+            saveState();
+            renderChecklist();
+          });
+
+          const failBtn = document.createElement('button');
+          failBtn.type = 'button';
+          failBtn.className = `status-opt-btn ${resp.status === 'FAIL' ? 'active-fail' : ''}`;
+          failBtn.textContent = 'Chưa đạt';
+          failBtn.addEventListener('click', () => {
+            const next = resp.status === 'FAIL' ? '' : 'FAIL';
+            appState.checklistResponses[item.id] = { status: next, note: appState.checklistResponses[item.id]?.note || '' };
+            saveState();
+            renderChecklist();
+          });
+
+          group.append(passBtn, failBtn);
+          top.append(info, group);
+
+          const note = document.createElement('input');
+          note.type = 'text';
+          note.className = 'pat-input mt-2.5 !py-2 !text-xs';
+          note.placeholder = 'Ghi chú (nếu có)...';
+          note.value = resp.note || '';
+          note.addEventListener('input', (e) => {
+            appState.checklistResponses[item.id] = {
+              status: appState.checklistResponses[item.id]?.status || '',
+              note: e.target.value
+            };
+            saveState();
+          });
+
+          row.append(top, note);
+          checklistItemsContainer.appendChild(row);
+        });
+
+        updateProgressAndSteps();
+      }
+
+      function syncInputs() {
+        renderRoster();
+        if (staffEmailInput) staffEmailInput.value = appState.staffEmail || '';
+        if (staffRoleSelect) staffRoleSelect.value = appState.staffRole || 'Nhân viên HTHK';
+        if (shiftDateInput) shiftDateInput.value = appState.shiftDate || getTodayStr();
+        if (shiftTypeSelect) shiftTypeSelect.value = appState.shiftType || 'Ca Sáng (06:00 - 14:00)';
+        if (workPositionSelect) workPositionSelect.value = appState.workPosition || 'Info A';
+        if (customPositionInput) customPositionInput.value = appState.customPosition || '';
+        if (customPositionWrap) customPositionWrap.classList.toggle('hidden', appState.workPosition !== 'Vị trí khác');
+        if (flowGuidanceNotes) flowGuidanceNotes.value = appState.flowGuidanceNotes || '';
+        if (kioskSupportNotes) kioskSupportNotes.value = appState.kioskSupportNotes || '';
+        if (incidentNotes) incidentNotes.value = appState.incidentNotes || '';
+        if (handoverRecipientInput) handoverRecipientInput.value = appState.handoverRecipient || '';
+        if (handoverTimeInput) handoverTimeInput.value = appState.handoverTime || getNowLocalStr();
+        if (handoverSummaryInput) handoverSummaryInput.value = appState.handoverSummary || '';
+        if (section5Success) section5Success.classList.toggle('hidden', !appState.submitted);
+      }
+
+      function renderStatusBanner(type, message) {
+        if (!submitStatusBanner) return;
+        const styles = {
+          loading: 'bg-blue-50 text-blue-800 border-blue-200',
+          success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          error: 'bg-red-50 text-red-700 border-red-200'
+        };
+        submitStatusBanner.textContent = message;
+        submitStatusBanner.className = `mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border ${styles[type] || styles.loading}`;
+      }
+
+      function showToast(msg, isErr) {
+        if (!actionToast) return;
+        actionToast.textContent = msg;
+        actionToast.className = `mt-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border ${
+          isErr ? 'bg-red-50 text-red-700 border-red-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+        }`;
+      }
+
+      function buildLogPayload() {
+        const items = getVisibleChecklistItems();
+        let pass = 0, fail = 0;
+        const failedList = [];
+        const checklistObj = {};
+
+        items.forEach((item) => {
+          const r = appState.checklistResponses[item.id] || { status: '', note: '' };
+          if (r.status === 'PASS') pass++;
+          if (r.status === 'FAIL') {
+            fail++;
+            failedList.push(`${item.text}${r.note ? ' (' + r.note + ')' : ''}`);
+          }
+          checklistObj[item.id] = {
+            zone: item.zone,
+            passed: r.status === 'PASS',
+            status: r.status || 'NONE',
+            note: r.note || ''
+          };
+        });
+
+        const effectivePost = getEffectivePosition();
+        const submittedAt = new Date().toISOString();
+        const reportId = `T2-${(appState.shiftDate || getTodayStr()).replace(/-/g, '')}-${Math.floor(100 + Math.random() * 900)}`;
+
+        return {
+          action: 'submit_report',
+          targetSheet: 'Log_BaoCao',
+          targetGid: LOG_SHEET_GID,
+          reportId,
+          submittedAt,
+          reportDate: appState.shiftDate,
+          shift: appState.shiftType,
+          post: effectivePost,
+          staffName: appState.staffName,
+          staffEmail: appState.staffEmail || '',
+          role: appState.staffRole,
+          passedCount: pass,
+          failedCount: fail,
+          totalCount: items.length,
+          failedDetails: failedList.length ? failedList.join('; ') : 'Không có',
+          status: fail > 0 ? 'Có mục chưa đạt' : 'Hoàn thành',
+          summary: appState.flowGuidanceNotes || '',
+          issues: appState.incidentNotes || '',
+          handover: appState.handoverSummary || '',
+          handoverRecipient: appState.handoverRecipient || '',
+          handoverTime: appState.handoverTime || '',
+          kioskSupportNotes: appState.kioskSupportNotes || '',
+          shiftPhotoName: appState.shiftPhotoName || '',
+          checklist: checklistObj,
+          outlookTo: OUTLOOK_RECIPIENTS.join(';'),
+          outlookDispatch: {
+            senderLabel: OUTLOOK_SENDER_LABEL,
+            to: OUTLOOK_RECIPIENTS,
+            subject: `[AHT PAT] Báo cáo ca trực HTHK | ${effectivePost} | ${appState.shiftDate} | ${appState.staffName}`
+          }
+        };
+      }
+
+      async function handleSubmitReport() {
+        const items = getVisibleChecklistItems();
+        const unevaluated = items.filter((i) => !appState.checklistResponses[i.id]?.status);
+        if (unevaluated.length > 0) {
+          const msg = `Vui lòng tự đánh giá Đạt / Chưa đạt cho đủ ${items.length} hạng mục trước khi gửi.`;
+          renderStatusBanner('error', msg);
+          showToast(msg, true);
+          return;
+        }
+
+        submitReportBtn.disabled = true;
+        submitReportBtn.textContent = 'Đang gửi báo cáo...';
+        const payload = buildLogPayload();
+        renderStatusBanner('loading', `Đang lưu Log_BaoCao (mã ${payload.reportId})...`);
+
+        try {
+          const res = await fetch(ENDPOINT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          });
+          const raw = await res.text();
+          let data = {};
+          try {
+            data = JSON.parse(raw);
+          } catch (_) {
+            const isHtml = /<!doctype html|<html|accounts\.google\.com/i.test(raw);
+            throw new Error(
+              isHtml
+                ? 'Apps Script trả về trang đăng nhập/HTML (kiểm tra quyền Anyone và bản Deploy mới).'
+                : 'Phản hồi từ Apps Script không phải JSON hợp lệ.'
+            );
+          }
+
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+
+          appState.submitted = true;
+          saveState();
+          updateProgressAndSteps();
+
+          const confirmedId = data.reportId || payload.reportId;
+          const confirmedPass = data.passedCount ?? payload.passedCount;
+          const confirmedFail = data.failedCount ?? payload.failedCount;
+          const confirmedTotal = data.totalCount ?? payload.totalCount;
+          const confirmedEmail = data.staffEmail || payload.staffEmail || 'chưa có';
+
+          if (successSummaryText) {
+            successSummaryText.textContent =
+              `Đã lưu Log_BaoCao (${confirmedId}) · Đạt ${confirmedPass}/${confirmedTotal} · Chưa đạt ${confirmedFail} · Email: ${confirmedEmail}.`;
+          }
+          if (section5Success) {
+            section5Success.classList.remove('hidden');
+            section5Success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          renderStatusBanner('success', `Đã lưu Log_BaoCao: ${confirmedId} · Email: ${confirmedEmail}`);
+          showToast('Gửi báo cáo thành công.', false);
+        } catch (err) {
+          const msg = `Lỗi lưu Log_BaoCao: ${err?.message || err}`;
+          renderStatusBanner('error', msg);
+          showToast(msg, true);
+        } finally {
+          submitReportBtn.disabled = false;
+          submitReportBtn.textContent = '🚀 GỬI BÁO CÁO';
+        }
+      }
+
+      function enterAppImmediate() {
+        if (loginScreen) {
+          loginScreen.classList.remove('is-leaving');
+          loginScreen.classList.add('is-hidden-screen');
+          loginScreen.style.display = 'none';
+        }
+        if (patAppScreen) {
+          patAppScreen.style.display = 'block';
+          patAppScreen.classList.add('is-active-screen', 'is-visible-screen');
+          patAppScreen.style.opacity = '1';
+          patAppScreen.style.transform = 'translateY(0)';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function backToLogin() {
+        if (patAppScreen) {
+          patAppScreen.classList.remove('is-visible-screen');
+          patAppScreen.style.opacity = '0';
+        }
+        setTimeout(() => {
+          if (patAppScreen) {
+            patAppScreen.classList.remove('is-active-screen');
+            patAppScreen.style.display = 'none';
+          }
+          if (loginScreen) {
+            loginScreen.classList.remove('is-hidden-screen');
+            loginScreen.style.display = 'block';
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 200);
+      }
+
+      if (floorLampVisual) {
+        floorLampVisual.addEventListener('click', () => { isLampOn = !isLampOn; pullLamp(); syncLampVisuals(); });
+        floorLampVisual.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); isLampOn = !isLampOn; pullLamp(); syncLampVisuals(); }
+        });
+      }
+      if (lampPowerBtn) lampPowerBtn.addEventListener('click', () => { isLampOn = !isLampOn; pullLamp(); syncLampVisuals(); });
+      if (lampToneBtn) lampToneBtn.addEventListener('click', () => { isDaylightMode = !isDaylightMode; pullLamp(); syncLampVisuals(); });
+      if (xmasLightsBtn) xmasLightsBtn.addEventListener('click', () => { isChristmasLightsOn = !isChristmasLightsOn; syncLampVisuals(); });
+
+      document.querySelectorAll('[data-quick-user]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (usernameInput) usernameInput.value = btn.getAttribute('data-quick-user') || '';
+        });
+      });
+
+      if (tabEmployee) tabEmployee.addEventListener('click', () => { selectedRole = 'Nhân viên'; updateLoginRoleUI(); });
+      if (tabAdmin) tabAdmin.addEventListener('click', () => { selectedRole = 'Quản trị'; updateLoginRoleUI(); });
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawUser = (usernameInput?.value || '').trim();
+          const rawPass = (passwordInput?.value || '').trim();
+
+          if (!rawUser) {
+            if (loginFeedback) {
+              loginFeedback.textContent = 'Vui lòng nhập tên đăng nhập.';
+              loginFeedback.className = 'mt-3 px-3.5 py-2.5 rounded-xl text-xs font-medium border bg-red-50 text-red-700 border-red-200';
+            }
+            return;
+          }
+
+          let resolvedName = rawUser;
+          let resolvedEmail = appState.staffEmail || '';
+          let resolvedRole = 'Nhân viên HTHK';
+
+          const isAdminTab = (tabAdmin && tabAdmin.classList.contains('is-selected')) || selectedRole === 'Quản trị';
+          if (isAdminTab) {
+            const adminKey = normalizeAdminKey(rawUser);
+            const adminProfile = ADMIN_ACCOUNTS[adminKey];
+            if (!adminProfile) {
+              if (loginFeedback) {
+                loginFeedback.textContent = 'Tài khoản Quản trị chỉ cho phép: huong.nguyen hoặc vi.huynh (hoặc email @ahtcorp.vn / @ahts.com.vn).';
+                loginFeedback.className = 'mt-3 px-3.5 py-2.5 rounded-xl text-xs font-medium border bg-red-50 text-red-700 border-red-200';
+              }
+              return;
+            }
+            resolvedName = adminProfile.displayName;
+            resolvedEmail = adminProfile.email;
+            resolvedRole = adminProfile.role;
+          } else if (!appState.roster.includes(resolvedName)) {
+            appState.roster.unshift(resolvedName);
+          }
+
+          appState.staffName = resolvedName;
+          appState.staffEmail = resolvedEmail;
+          appState.staffRole = resolvedRole;
+
+          safeSet(sessionStorage, SESSION_KEY, JSON.stringify({
+            user: resolvedName,
+            loginRole: selectedRole,
+            role: resolvedRole,
+            hasPassword: Boolean(rawPass),
+            at: Date.now()
+          }));
+
+          syncInputs();
+          if (staffNameSelect) {
+            if (!Array.from(staffNameSelect.options).some((o) => o.value === resolvedName)) {
+              const opt = document.createElement('option');
+              opt.value = resolvedName;
+              opt.textContent = resolvedName;
+              staffNameSelect.prepend(opt);
+            }
+            staffNameSelect.value = resolvedName;
+          }
+
+          renderChecklist();
+          saveState();
+          enterAppImmediate();
+        });
+      }
+
+      if (helpyBadgeBtn) {
+        helpyBadgeBtn.addEventListener('click', () => {
+          helpySpeechBubble.classList.add('is-visible');
+          setTimeout(() => helpySpeechBubble.classList.remove('is-visible'), 4000);
+        });
+      }
+
+      if (backToLampBtn) backToLampBtn.addEventListener('click', backToLogin);
+      if (logoutBtn) logoutBtn.addEventListener('click', () => {
+        safeRemove(sessionStorage, SESSION_KEY);
+        if (passwordInput) passwordInput.value = '';
+        backToLogin();
+      });
+
+      if (syncRosterBtn) syncRosterBtn.addEventListener('click', syncRosterFromSheet);
+
+      staffNameSelect?.addEventListener('change', (e) => { appState.staffName = e.target.value; saveState(); updateProgressAndSteps(); });
+      staffEmailInput?.addEventListener('input', (e) => { appState.staffEmail = e.target.value; saveState(); });
+      staffRoleSelect?.addEventListener('change', (e) => { appState.staffRole = e.target.value; saveState(); updateProgressAndSteps(); });
+      shiftDateInput?.addEventListener('change', (e) => { appState.shiftDate = e.target.value; saveState(); updateProgressAndSteps(); });
+      shiftTypeSelect?.addEventListener('change', (e) => { appState.shiftType = e.target.value; saveState(); });
+      workPositionSelect?.addEventListener('change', (e) => {
+        appState.workPosition = e.target.value;
+        customPositionWrap.classList.toggle('hidden', appState.workPosition !== 'Vị trí khác');
+        saveState();
+        renderChecklist();
+      });
+      customPositionInput?.addEventListener('input', (e) => { appState.customPosition = e.target.value; saveState(); updateProgressAndSteps(); });
+
+      shiftPhotoInput?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          appState.shiftPhotoDataUrl = String(ev.target?.result || '');
+          appState.shiftPhotoName = f.name;
+          renderPhotoPreview();
+          saveState();
+        };
+        reader.readAsDataURL(f);
+      });
+
+      clearShiftPhotoBtn?.addEventListener('click', () => {
+        appState.shiftPhotoDataUrl = '';
+        appState.shiftPhotoName = '';
+        if (shiftPhotoInput) shiftPhotoInput.value = '';
+        renderPhotoPreview();
+        saveState();
+      });
+
+      flowGuidanceNotes?.addEventListener('input', (e) => { appState.flowGuidanceNotes = e.target.value; saveState(); updateProgressAndSteps(); });
+      kioskSupportNotes?.addEventListener('input', (e) => { appState.kioskSupportNotes = e.target.value; saveState(); updateProgressAndSteps(); });
+      incidentNotes?.addEventListener('input', (e) => { appState.incidentNotes = e.target.value; saveState(); updateProgressAndSteps(); });
+      handoverRecipientInput?.addEventListener('input', (e) => { appState.handoverRecipient = e.target.value; saveState(); updateProgressAndSteps(); });
+      handoverTimeInput?.addEventListener('change', (e) => { appState.handoverTime = e.target.value; saveState(); });
+      handoverSummaryInput?.addEventListener('input', (e) => { appState.handoverSummary = e.target.value; saveState(); updateProgressAndSteps(); });
+
+      submitReportBtn?.addEventListener('click', handleSubmitReport);
+      printPdfBtn?.addEventListener('click', () => window.print());
+
+      function resetShiftForm() {
+        appState.checklistResponses = {};
+        appState.flowGuidanceNotes = '';
+        appState.kioskSupportNotes = '';
+        appState.incidentNotes = '';
+        appState.handoverRecipient = '';
+        appState.handoverTime = getNowLocalStr();
+        appState.handoverSummary = '';
+        appState.shiftPhotoDataUrl = '';
+        appState.shiftPhotoName = '';
+        appState.submitted = false;
+        if (shiftPhotoInput) shiftPhotoInput.value = '';
+        syncInputs();
+        renderPhotoPreview();
+        renderChecklist();
+        saveState();
+        showToast('Đã đặt lại biểu mẫu cho ca trực mới.', false);
+      }
+
+      resetFormBtn?.addEventListener('click', resetShiftForm);
+      newShiftFromSuccessBtn?.addEventListener('click', () => {
+        resetShiftForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+      window.addEventListener('beforeunload', () => { if (rafId) cancelAnimationFrame(rafId); });
+
+      loadState();
+      syncInputs();
+      renderPhotoPreview();
+      renderChecklist();
+      updateLoginRoleUI();
+      syncLampVisuals();
+      resizeCanvas();
+      initParticles();
+      loopCanvas();
+    })();
+  </script>
+</body>
+</html>
+     background:
         radial-gradient(circle at 22% 32%, rgba(14, 165, 233, 0.24), transparent 46%),
         radial-gradient(circle at 78% 68%, rgba(34, 68, 149, 0.34), transparent 52%),
         linear-gradient(180deg, rgba(6, 23, 52, 0.48) 0%, rgba(9, 36, 77, 0.66) 100%);
