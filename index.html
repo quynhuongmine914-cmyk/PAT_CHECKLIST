@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PAT CHECKLIST – AHT Da Nang International Terminal (T2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            aht: {
+              navy: '#0A2540',
+              navyLight: '#103559',
+              navyDark: '#06182B',
+              gold: '#F59E0B',
+              goldLight: '#FBBF24',
+              goldDark: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .tab-active {
+      background-color: #0A2540;
+      color: #ffffff;
+      box-shadow: 0 4px 10px -2px rgba(10, 37, 64, 0.35);
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #475569;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+    .validation-error-ring {
+      border-color: #e11d48 !important;
+      background-color: #fff1f2 !important;
+      animation: pulseBorder 1.2s ease-in-out 2;
+    }
+
+    /* ==================== MÀN HÌNH MỞ ĐẦU & ĐĂNG NHẬP HIỆU ỨNG TẮT/MỞ ĐÈN ==================== */
+    #intro-login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      overflow-y: auto;
+      background-color: #04152b;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .intro-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: filter 0.4s ease, transform 0.5s ease;
+    }
+    #intro-login-gate.lamp-on .intro-bg-layer {
+      filter: brightness(0.72) saturate(1.12) contrast(1.04);
+      transform: scale(1.01);
+    }
+    #intro-login-gate.lamp-off .intro-bg-layer {
+      filter: brightness(0.28) saturate(0.75) contrast(1.08);
+      transform: scale(1.03);
+    }
+    .intro-bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.4s ease;
+    }
+    #intro-login-gate.lamp-on .intro-bg-scrim {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.24), transparent 55%),
+        linear-gradient(180deg, rgba(4, 21, 43, 0.58) 0%, rgba(7, 44, 84, 0.48) 50%, rgba(4, 21, 43, 0.78) 100%);
+    }
+    #intro-login-gate.lamp-off .intro-bg-scrim {
+      background:
+        linear-gradient(180deg, rgba(2, 10, 24, 0.72) 0%, rgba(4, 18, 38, 0.65) 55%, rgba(2, 10, 24, 0.88) 100%);
+    }
+    #intro-login-gate.gate-exit {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .lamp-fixture-line {
+      width: 2px;
+      height: 46px;
+      background: linear-gradient(to bottom, #64748b, #cbd5e1);
+      margin: 0 auto;
+    }
+    .lamp-shade {
+      width: 92px;
+      height: 28px;
+      margin: 0 auto;
+      border-radius: 999px 999px 14px 14px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: all 0.35s ease;
+    }
+    .lamp-bulb {
+      width: 26px;
+      height: 12px;
+      border-radius: 0 0 999px 999px;
+      margin: -2px auto 0;
+      background: #475569;
+      transition: all 0.35s ease;
+    }
+    #intro-login-gate.lamp-on .lamp-bulb {
+      background: #fef08a;
+      box-shadow: 0 0 22px 6px rgba(254, 240, 138, 0.85), 0 0 46px 14px rgba(56, 189, 248, 0.45);
+    }
+    .lamp-beam {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 96vw);
+      height: 440px;
+      pointer-events: none;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 148deg,
+        rgba(186, 230, 253, 0.22) 168deg,
+        rgba(254, 249, 195, 0.30) 180deg,
+        rgba(186, 230, 253, 0.22) 192deg,
+        transparent 212deg
+      );
+      filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      z-index: 1;
+    }
+    #intro-login-gate.lamp-on .lamp-beam {
+      opacity: 1;
+    }
+    #intro-login-gate.lamp-off .login-card-glass {
+      background: rgba(5, 20, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    #intro-login-gate.lamp-on .login-card-glass {
+      background: rgba(9, 43, 82, 0.86);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 24px 60px rgba(2, 132, 199, 0.35), 0 0 35px rgba(254, 240, 138, 0.14);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+  <!-- ==================== GIAO DIỆN MỞ ĐẦU & ĐĂNG NHẬP ==================== -->
+  <div id="intro-login-gate" class="lamp-on flex flex-col justify-between px-4 py-6 sm:py-8 text-white">
+    <div id="intro-helpy-bg" class="intro-bg-layer" aria-hidden="true"></div>
+    <div class="intro-bg-scrim" aria-hidden="true"></div>
+    <div id="intro-lamp-beam" class="lamp-beam"></div>
+
+    <div class="relative z-10 flex flex-col items-center">
+      <div class="lamp-fixture-line"></div>
+      <div class="lamp-shade"></div>
+      <div class="lamp-bulb"></div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="btn-toggle-lamp" onclick="toggleIntroLamp()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-950/85 hover:bg-sky-900 border border-sky-300/45 text-xs font-extrabold tracking-wide text-sky-100 shadow-lg backdrop-blur-md active:scale-95 transition">
+          <span id="lamp-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fde047]"></span>
+          <span id="lamp-toggle-label">TẮT ĐÈN MÀN HÌNH</span>
+        </button>
+
+        <input type="file" id="introBgFileInput" accept="image/*" class="hidden" onchange="handleIntroBgFileUpload(event)" />
+        <button type="button" onclick="document.getElementById('introBgFileInput').click()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 shadow-lg backdrop-blur-md active:scale-95 transition">
+          <span>🖼 Đổi / Tải ảnh nền</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full mx-auto my-4">
+      <div class="login-card-glass backdrop-blur-xl rounded-3xl border p-5 sm:p-6 transition-all duration-300 space-y-4">
+        <div class="text-center space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 text-sky-200 text-[10px] font-extrabold uppercase tracking-widest">
+            <span>AHT • NHÀ GA QUỐC TẾ ĐÀ NẴNG (T2)</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+            PAT CHECKLIST HTHK
+          </h2>
+          <p class="text-xs text-sky-200/90">
+            Đăng nhập ca trực để bắt đầu kiểm tra &amp; bàn giao tại Nhà ga T2
+          </p>
+        </div>
+
+        <form id="intro-login-form" onsubmit="handleIntroLoginSubmit(event)" class="space-y-3.5">
+          <div>
+            <label for="loginUsernameInput" class="block text-xs font-bold text-sky-100 mb-1">
+              Tên đăng nhập <span class="text-amber-300">*</span>
+            </label>
+            <input type="text" id="loginUsernameInput" list="loginStaffDatalist" placeholder="Chọn hoặc nhập tên đăng nhập..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/75 border border-sky-300/35 text-white placeholder-sky-300/50 text-sm font-medium focus:outline-none focus:border-amber-300 transition" />
+            <datalist id="loginStaffDatalist"></datalist>
+          </div>
+
+          <div>
+            <label for="loginPasswordInput" class="block text-xs font-bold text-sky-100 mb-1">
+              Mật khẩu <span class="text-amber-300">*</span>
+            </label>
+            <input type="password" id="loginPasswordInput" placeholder="Nhập mật khẩu ca trực..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/75 border border-sky-300/35 text-white placeholder-sky-300/50 text-sm focus:outline-none focus:border-amber-300 transition" />
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 hover:brightness-105 active:scale-[0.98] text-slate-950 font-black text-sm shadow-xl flex items-center justify-center gap-2 transition">
+            <span>ĐĂNG NHẬP VÀO CHECKLIST</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="relative z-10 text-center text-[11px] text-sky-200/80 font-medium">
+      Bộ phận Hỗ trợ Hành khách (HTHK) • Cảng Hàng không Quốc tế Đà Nẵng – Nhà ga T2
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-aht-navyDark via-aht-navy to-aht-navyLight text-white shadow-xl border-b border-aht-gold/30">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-aht-navyLight to-aht-navyDark border-2 border-aht-gold flex items-center justify-center shrink-0 shadow-md relative overflow-hidden">
+            <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 31C11 19 22 12 37 12" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M33 9L38.5 12L34 16.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 34C15 29 33 29 42 34" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+              <text x="24" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.5">AHT</text>
+              <text x="24" y="41" text-anchor="middle" fill="#FBBF24" font-family="Inter, sans-serif" font-weight="800" font-size="6.2" letter-spacing="1.2">DAD T2</text>
+            </svg>
+          </div>
+
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-none">
+                PAT CHECKLIST
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-aht-gold/20 border border-aht-gold/40 text-aht-goldLight text-[10px] font-extrabold tracking-wider">
+                AHT • T2 ĐÀ NẴNG
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <p class="text-[11px] text-sky-200 font-medium truncate">
+                Bộ phận Hỗ trợ Hành khách (HTHK)
+              </p>
+              <span id="autosave-badge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Tự động lưu</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-header-roster"
+            type="button"
+            onclick="openRosterModal('staffSelect')"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-aht-gold/20 hover:bg-aht-gold/30 active:scale-95 text-xs font-bold text-aht-goldLight border border-aht-gold/40 transition-all"
+            title="Quản lý & đồng bộ danh sách nhân sự">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="hidden sm:inline">Nhân sự</span>
+          </button>
+
+          <button
+            id="btn-open-reset"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-600 active:scale-95 text-xs font-bold text-white border border-white/20 transition-all"
+            title="Làm mới dữ liệu ca trực">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Làm mới</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-2.5 pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Đạt: <strong id="header-pass-count" class="text-white">0</strong>/<span id="header-total-count">10</span>
+          </span>
+          <span id="header-fail-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-200 border border-rose-400/40 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+            Chưa đạt: <strong id="header-fail-count" class="text-white">0</strong>
+          </span>
+          <span id="header-carryover-badge" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/25 text-amber-200 border border-amber-400/40 font-bold text-[11px]">
+            ⚠ <span id="header-carryover-count">0</span> việc tồn đọng
+          </span>
+        </div>
+
+        <span id="header-position-tag" class="text-[11px] font-bold text-aht-goldLight bg-white/10 border border-aht-gold/30 px-2.5 py-1 rounded-lg truncate max-w-[200px] sm:max-w-none">
+          Vị trí: Info A
+        </span>
+      </div>
+
+      <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mt-2">
+        <div id="header-progress-bar" class="h-full bg-gradient-to-r from-aht-gold to-emerald-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STEPPER NAVIGATION TABS ==================== -->
+  <nav id="main-stepper-nav" class="max-w-3xl mx-auto px-3 sm:px-4 pt-3 sticky top-[122px] sm:top-[126px] z-30 bg-slate-100/95 backdrop-blur-sm pb-2">
+    <div class="grid grid-cols-5 gap-1 p-1 bg-slate-200/90 rounded-2xl shadow-inner">
+      <button type="button" data-step="1" class="step-tab tab-active flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all">
+        <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">1</span>
+        <span>Nhận ca</span>
+      </button>
+      <button type="button" data-step="2" class="step-tab tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all">
+        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">2</span>
+        <span>Checklist (<span id="nav-checklist-count">10</span>)</span>
+      </button>
+      <button type="button" data-step="3" class="step-tab tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all">
+        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">3</span>
+        <span>Bàn giao</span>
+      </button>
+      <button type="button" data-step="4" class="step-tab tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all">
+        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">4</span>
+        <span>Gửi</span>
+      </button>
+      <button type="button" data-step="5" class="step-tab tab-inactive flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition-all">
+        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">5</span>
+        <span>Xác nhận</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-2 space-y-4">
+
+    <!-- ==================== STEP 1: THÔNG TIN CHUNG & NHẬN CA ==================== -->
+    <section id="step-1" class="step-panel animate-fade space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-8 h-8 rounded-xl bg-aht-navy text-aht-goldLight flex items-center justify-center font-extrabold text-sm">1</div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Thông tin chung & Nhận ca</h2>
+            <p class="text-xs text-slate-500">Chọn nhân sự thực hiện, ngày/ca trực, vị trí phân công & ảnh nhận ca bắt buộc</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="staffSelect" class="block text-xs font-bold text-slate-700">
+                Người thực hiện / Người giao ca <span class="text-rose-600">*</span>
+              </label>
+              <button type="button" onclick="openRosterModal('staffSelect')"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-aht-navy/10 hover:bg-aht-navy/20 text-aht-navy text-[11px] font-bold transition">
+                <span>⚙ Quản lý danh sách tên</span>
+              </button>
+            </div>
+            <select id="staffSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-aht-navy focus:border-aht-navy transition">
+            </select>
+            <div id="custom-staff-wrapper" class="hidden mt-2 animate-fade">
+              <input type="text" id="customStaffName" placeholder="Nhập họ và tên người giao ca..."
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-aht-navy/30 bg-sky-50/40 text-sm focus:outline-none focus:border-aht-navy" />
+              <button type="button" onclick="quickSaveCustomNameToRoster('customStaffName', 'staffSelect')"
+                class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-aht-navy hover:underline">
+                <span>+ Lưu tên này vào danh sách nhân sự dùng chung</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="shiftDate" class="block text-xs font-bold text-slate-700 mb-1.5">Ngày trực</label>
+            <input type="date" id="shiftDate"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-aht-navy transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-2">Chọn Ca trực <span class="text-rose-600">*</span></label>
+          <div id="shift-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div id="shift-roster-assignment-box" class="hidden p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200 space-y-2 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-aht-navy flex items-center gap-1.5">
+              <span>📋 Nhân sự đã phân ca (<span id="shift-assigned-count">0</span>):</span>
+            </span>
+            <span id="shift-assigned-progress" class="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
+              Đã nộp: 0/0
+            </span>
+          </div>
+          <div id="shift-assigned-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-2">
+            Vị trí phân công (8 vị trí chuẩn T2) <span class="text-rose-600">*</span>
+          </label>
+          <div id="position-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+          <div id="position-rule-notice" class="hidden mt-2.5 p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-aht-navy flex items-start gap-2 animate-fade">
+            <svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>
+              Vị trí này hoạt động theo luồng sảnh/khu vực mở: Hệ thống đã <strong>tự động ẩn hạng mục kiểm tra Quầy thông tin / Bàn trực</strong> (tổng checklist còn <strong id="hidden-counter-remaining-count">9</strong> hạng mục).
+            </span>
+          </div>
+
+          <div id="custom-position-wrapper" class="hidden mt-2.5 animate-fade">
+            <label for="customPosition" class="block text-xs font-bold text-aht-navy mb-1">
+              Ghi rõ nhiệm vụ / vị trí cụ thể theo phân công của TRỰC BAN <span class="text-rose-600">*</span>:
+            </label>
+            <input type="text" id="customPosition" placeholder="VD: Hỗ trợ băng chuyền hành lý số 3 / Điều tiết đảo check-in D..."
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-aht-gold/60 bg-amber-50/40 text-sm focus:outline-none focus:border-aht-navy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Check-in Appearance & Mandatory Photo (*) -->
+      <div id="checkin-photo-card" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-4 transition-all">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <svg class="w-4 h-4 text-aht-navy" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Tác phong & Hình ảnh nhận ca tại vị trí trực <span class="text-rose-600 font-black text-base">*</span></span>
+          </h3>
+          <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-extrabold uppercase">
+            Bắt buộc
+          </span>
+        </div>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none active:scale-[0.99] transition">
+          <input type="checkbox" id="checkInUniform" class="mt-0.5 w-5 h-5 rounded-md text-aht-navy border-slate-300 focus:ring-aht-navy" />
+          <div class="text-xs sm:text-sm">
+            <span class="font-bold text-slate-900 block">Xác nhận có mặt đúng giờ & tác phong chỉnh tề</span>
+            <span class="text-slate-600 text-xs">Đầy đủ đồng phục AHT, thẻ đeo nhân viên và công cụ hỗ trợ trước khi bắt đầu ca trực.</span>
+          </div>
+        </label>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+            Hình ảnh nhận ca tại vị trí trực <span class="text-rose-600 font-black">*</span>
+          </label>
+          <div id="checkin-photo-empty" class="border-2 border-dashed border-slate-300 hover:border-aht-navy rounded-2xl p-5 text-center bg-slate-50 transition">
+            <input type="file" id="checkinPhotoInput" accept="image/*" capture="environment" class="hidden" />
+            <button type="button" onclick="document.getElementById('checkinPhotoInput').click()"
+              class="inline-flex flex-col items-center justify-center gap-2 w-full">
+              <div class="w-12 h-12 rounded-full bg-aht-navy/10 text-aht-navy flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-aht-navy">Chụp ảnh hoặc tải ảnh nhận ca <span class="text-rose-600">*</span></span>
+              <span class="text-[11px] text-slate-500">Bắt buộc chụp rõ tác phong & khu vực vị trí trực đầu ca</span>
+            </button>
+          </div>
+
+          <div id="checkin-photo-error-msg" class="hidden mt-2 text-xs font-bold text-rose-600 flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Vui lòng chụp hoặc tải lên Hình ảnh nhận ca tại vị trí trực trước khi gửi báo cáo!</span>
+          </div>
+
+          <div id="checkin-photo-preview-box" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
+            <img id="checkin-photo-img" src="" alt="Ảnh nhận ca" class="w-full max-h-64 object-contain mx-auto" />
+            <div class="absolute top-2 left-2 px-2.5 py-1 rounded-lg bg-emerald-600/90 text-white text-[11px] font-bold shadow">
+              ✓ Đã đính kèm ảnh nhận ca
+            </div>
+            <div class="absolute bottom-2 right-2 flex gap-2">
+              <button type="button" onclick="document.getElementById('checkinPhotoInput').click()"
+                class="px-3 py-1.5 rounded-xl bg-white/95 text-slate-800 text-xs font-bold shadow hover:bg-white">
+                Chụp lại
+              </button>
+              <button type="button" onclick="removePhoto('checkin')"
+                class="px-3 py-1.5 rounded-xl bg-rose-600/95 text-white text-xs font-bold shadow hover:bg-rose-600">
+                Xóa ảnh
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="goToStep(2)"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-aht-navy hover:bg-aht-navyLight active:scale-[0.98] text-white font-bold text-sm shadow-md transition">
+          <span>Tiếp tục: Checklist Rà soát (<span id="btn-step1-count">10</span> mục)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2 ==================== -->
+    <section id="step-2" class="step-panel hidden animate-fade space-y-4">
+      <div id="carryover-section" class="bg-amber-50 rounded-2xl shadow-sm border-2 border-amber-400 p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-amber-200/80 pb-3">
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-base shrink-0 shadow-xs">⚠</div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-black text-amber-950 uppercase tracking-tight">
+                VIỆC TỒN ĐỌNG TỪ CA TRƯỚC BÀN GIAO (<span id="carryover-list-count">0</span>)
+              </h3>
+              <p class="text-[11px] sm:text-xs text-amber-800 mt-0.5">
+                Bắt buộc rà soát & cập nhật trạng thái từng đầu việc tồn đọng của vị trí <strong id="carryover-pos-name">Info A</strong>.
+              </p>
+            </div>
+          </div>
+          <button type="button" id="btn-simulate-carryover"
+            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold shadow-2xs active:scale-95 transition">
+            + Tạo mẫu việc ca trước
+          </button>
+        </div>
+        <div id="carryover-tasks-container" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">
+            Danh mục rà soát (<span id="checklist-total-title">10</span> hạng mục chuẩn)
+          </h2>
+          <p class="text-xs text-slate-500">Vị trí đang trực: <strong id="checklist-pos-label" class="text-aht-navy">Info A</strong></p>
+        </div>
+        <button type="button" id="btn-mark-all-pass"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold active:scale-95 transition">
+          <span>Đánh dấu Đạt tất cả</span>
+        </button>
+      </div>
+
+      <div id="site-shift-progress-box" style="font-family: system-ui, -apple-system, sans-serif; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; background: #ffffff; box-sizing: border-box;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 14px; font-weight: 700; color: #0f172a;">Tiến độ hoàn tất checklist ca trực</div>
+          <div id="site-progress-summary" style="font-size: 13px; font-weight: 700; color: #334155;">0/0 mục (0%)</div>
+        </div>
+        <div id="site-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+          style="width: 100%; height: 11px; background: #f1f5f9; border-radius: 999px; overflow: hidden;">
+          <div id="site-progress-bar" style="width: 0%; height: 100%; background: #f43f5e; border-radius: 999px; transition: width 0.4s ease, background-color 0.4s ease;"></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <select id="site-filter-zone" style="font-size: 12px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1e293b;">
+              <option value="ALL">Tất cả khu vực</option>
+              <option value="Info A">Info A</option>
+              <option value="Info B">Info B</option>
+              <option value="Info CL">Info CL</option>
+              <option value="HTHK trước Departures">HTHK trước Departures</option>
+              <option value="HTHK sau ANSC">HTHK sau ANSC</option>
+              <option value="HTHK CL">HTHK CL</option>
+              <option value="HTHK Công Cộng">HTHK Công Cộng</option>
+            </select>
+            <select id="site-filter-status" style="font-size: 12px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1e293b;">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="DAT">Đạt</option>
+              <option value="LOI">Lỗi / Chưa đạt</option>
+              <option value="CHUA_KT">Chưa kiểm tra</option>
+            </select>
+          </div>
+          <div id="site-progress-note" style="font-size: 12px; font-weight: 500; color: #64748b;">Chưa có dữ liệu kiểm tra</div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="px-1 text-xs font-extrabold uppercase tracking-wider text-aht-navy">Nhóm A: Kiểm tra khu vực trực & CCDC đầu ca</h3>
+        <div id="checklist-group-a" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-2.5 pt-2">
+        <h3 class="px-1 text-xs font-extrabold uppercase tracking-wider text-aht-navy">Nhóm B: Nghiệp vụ theo vị trí & Xử lý trong ca</h3>
+        <div id="checklist-group-b" class="space-y-3"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="goToStep(1)" class="px-4 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Quay lại</button>
+        <button type="button" onclick="goToStep(3)" class="px-6 py-3.5 rounded-2xl bg-aht-navy text-white font-bold text-sm shadow-md">Tiếp tục: Sự cố & Bàn giao</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3 ==================== -->
+    <section id="step-3" class="step-panel hidden animate-fade space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-4">
+        <h2 class="text-base font-bold text-slate-900">Ghi nhận sự cố & Vấn đề phát sinh trong ca</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="incident-status-options"></div>
+        <textarea id="incidentDetail" rows="3" placeholder="Chi tiết vụ việc, nguyên nhân & hướng xử lý..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-aht-navy"></textarea>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Nội dung bàn giao cuối ca</h2>
+        <textarea id="handoverSummary" rows="3" placeholder="Tóm tắt tình hình quầy, cọc giăng line, CCDC và việc tồn đọng..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-aht-navy"></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="goToStep(2)" class="px-4 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Quay lại</button>
+        <div class="flex gap-2">
+          <button type="button" onclick="goToStep(4)" class="px-4 py-3.5 rounded-2xl bg-white border border-aht-navy/30 text-aht-navy font-bold text-xs sm:text-sm">Kiểm tra trước gửi</button>
+          <button type="button" onclick="validateAndSubmitChecklist()" class="px-5 py-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow-md">Gửi báo cáo & Xác nhận</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4 ==================== -->
+    <section id="step-4" class="step-panel hidden animate-fade space-y-4">
+      <div id="step4-validation-banner" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 space-y-2">
+        <div class="font-extrabold text-xs sm:text-sm text-rose-700">CHƯA ĐỦ ĐIỀU KIỆN GỬI BÁO CÁO:</div>
+        <ul id="step4-validation-list" class="list-disc list-inside text-xs space-y-1 font-semibold text-rose-800"></ul>
+      </div>
+
+      <div class="bg-gradient-to-br from-aht-navyDark via-aht-navy to-aht-navyLight rounded-2xl shadow-lg p-5 text-white space-y-4 border border-aht-gold/30">
+        <h2 class="text-base sm:text-lg font-extrabold">Gửi & Xác nhận Checklist Ca trực</h2>
+        <div id="readiness-checkin-photo" class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between text-xs">
+          <span>Ảnh nhận ca <span class="text-rose-400 font-bold">*</span>:</span>
+          <strong class="text-amber-300">Chưa có</strong>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/10 border border-white/20 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/15 pb-2 text-xs">
+            <span class="font-extrabold uppercase text-aht-goldLight">Tóm tắt trước khi gửi</span>
+            <span id="step4-reviewed-ratio" class="font-black bg-white/15 px-2.5 py-0.5 rounded-lg">0/0 hạng mục</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-white/10">
+              <span class="block text-[10px] text-sky-200">Đã kiểm tra</span>
+              <strong id="step4-stat-reviewed" class="text-lg font-black">0/0</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-500/20">
+              <span class="block text-[10px] text-emerald-200">Đã đạt</span>
+              <strong id="step4-stat-pass" class="text-lg font-black text-emerald-300">0</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-500/20">
+              <span class="block text-[10px] text-rose-200">Chưa đạt</span>
+              <strong id="step4-stat-fail" class="text-lg font-black text-rose-300">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-submit-checklist" class="w-full py-4 px-5 rounded-2xl bg-emerald-400 text-slate-950 font-black text-sm shadow-xl">
+          GỬI & XÁC NHẬN CHECKLIST CA TRỰC
+        </button>
+
+        <div id="step4-submitted-box" class="hidden p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 space-y-3">
+          <p class="text-sm font-black text-white">ĐÃ GỬI BÁO CÁO THÀNH CÔNG!</p>
+          <p id="step4-submitted-detail" class="text-xs text-emerald-100"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="startNewChecklistSession()" class="py-3 px-4 rounded-xl bg-white text-aht-navy font-extrabold text-xs sm:text-sm">+ Thực hiện checklist mới</button>
+            <button type="button" onclick="navigateBackToHome()" class="py-3 px-4 rounded-xl bg-aht-navyDark text-white border border-white/25 font-extrabold text-xs sm:text-sm">Quay lại trang chủ</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="goToStep(3)" class="px-4 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Quay lại Bước 3</button>
+    </section>
+
+    <!-- ==================== STEP 5 ==================== -->
+    <section id="step-5" class="step-panel hidden animate-fade space-y-4">
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-500 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 px-5 py-6 text-white text-center space-y-2">
+          <h2 class="text-lg sm:text-xl font-black">XÁC NHẬN GỬI BÁO CÁO THÀNH CÔNG</h2>
+          <p id="final-confirm-timestamp" class="text-xs font-bold bg-black/15 inline-block px-3.5 py-1 rounded-xl">Thời gian xác nhận: --</p>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs">
+            <div><span class="text-slate-500 block">Người thực hiện:</span><strong id="final-staff-name">--</strong></div>
+            <div><span class="text-slate-500 block">Vị trí trực:</span><strong id="final-position-name">--</strong></div>
+            <div><span class="text-slate-500 block">Ca trực:</span><strong id="final-shift-name">--</strong></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300">
+              <span class="block text-xs font-extrabold text-emerald-800">HẠNG MỤC ĐẠT</span>
+              <span id="final-stat-pass" class="text-3xl font-black text-emerald-600">0</span>
+              <span class="text-[11px] text-emerald-700 block">/ <span id="final-stat-total">10</span> hạng mục</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
+              <span class="block text-xs font-extrabold text-rose-800">HẠNG MỤC CHƯA ĐẠT</span>
+              <span id="final-stat-fail" class="text-3xl font-black text-rose-600">0</span>
+            </div>
+          </div>
+          <div id="final-failed-and-carryover-list" class="space-y-2 text-xs"></div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5">
+            <span class="block text-[11px] font-bold text-slate-600 mb-1">Ảnh nhận ca (*)</span>
+            <img id="final-thumb-checkin" src="" alt="Ảnh nhận ca" class="w-full h-32 object-contain rounded-xl bg-slate-200" />
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" id="btn-start-new-checklist" class="py-4 px-5 rounded-2xl bg-aht-navy text-white font-extrabold text-sm shadow-lg">+ Thực hiện checklist mới</button>
+        <button type="button" id="btn-back-to-home" class="py-4 px-5 rounded-2xl bg-white text-slate-800 border-2 border-slate-300 font-extrabold text-sm">Quay lại trang chủ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900 text-center">Làm mới dữ liệu ca trực?</h3>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btn-cancel-reset" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Hủy bỏ</button>
+        <button type="button" id="btn-confirm-reset" class="py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">Xác nhận làm mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="roster-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-aht-navy text-white flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Quản lý Danh sách Nhân sự PAT</h3>
+        <button type="button" onclick="closeRosterModal()" class="w-8 h-8 rounded-xl bg-white/10 font-bold">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="flex gap-2">
+          <input type="text" id="newRosterNameInput" placeholder="Nhập tên nhân sự mới..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="button" onclick="addSingleRosterName()" class="px-4 py-2.5 rounded-xl bg-aht-navy text-white text-xs font-bold">+ Thêm</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <textarea id="bulkRosterTextarea" rows="3" placeholder="Dán hàng loạt tên (mỗi dòng 1 tên)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="importBulkRosterNames()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Thêm hàng loạt</button>
+            <button type="button" onclick="resetDefaultRoster()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">Mặc định</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold text-slate-700 mb-2">Danh sách hiện tại (<span id="roster-count-badge">0</span>)</div>
+          <div id="roster-items-list" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t flex justify-end">
+        <button type="button" onclick="closeRosterModal()" class="px-5 py-2.5 rounded-xl bg-aht-navy text-white text-xs font-bold">Hoàn tất</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div class="bg-aht-navyDark/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 border border-aht-gold/40">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Đã lưu tự động</span>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pat_checklist_t2_danang_v3';
+    const PENDING_HANDOVER_KEY = 'pat_pending_handovers';
+    const ROSTER_STORAGE_KEY = 'pat_staff_roster_hthk_2026_v2';
+    const ROSTER_SYNC_URL_KEY = 'pat_staff_sync_url';
+    const SHIFT_ASSIGNMENTS_CACHE_KEY = 'pat_shift_assignments_cache_v1';
+    const INTRO_BG_STORAGE_KEY = 'pat_intro_helpy_bg_v1';
+    const GOOGLE_SITES_HOME_URL = 'https://sites.google.com/d/185yyDnSDBR_jiq0DG4g-OpjTlgBmIl1i/p/17QfUOXJbRjzQkHgORTQFtAnfnvfuTP2b/edit';
+    const REPORT_SPREADSHEET_ID = '1mp7LlA2ZmzTYRcPzzfJqJkJSq5HN7BfZ64nZQFoLTvk';
+    const REPORT_SHEET_TAB = 'Log_BaoCao';
+    const REPORT_SHEET_GID = '1405850144';
+    const SHIFT_ASSIGNMENT_TAB = 'PhanCa_HangNgay';
+    const DEFAULT_REPORT_SOURCE_URL = `https://docs.google.com/spreadsheets/d/${REPORT_SPREADSHEET_ID}/edit?gid=${REPORT_SHEET_GID}#gid=${REPORT_SHEET_GID}`;
+    const REPORT_SOURCE_URL_KEY = 'pat_report_source_sheet_url';
+    const UNSENT_QUEUE_KEY = 'pat_unsent_report_queue';
+
+    const REPORT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxY2_nmsb9r3sybbJedbMQ2O2rWD77oBYmF4g9_GlLDgqJKzlUDasFtrnFx4X4rvtCebQ/exec';
+
+    const DEFAULT_PAT_ROSTER = [
+      'Phan Thị Hương Lan', 'Quách Thị Lệ Trang', 'Trần Vĩnh Phúc', 'Phùng Bảo Yến Vy',
+      'Trần Thị Thanh Phúc', 'Hoàng Thị Kim Nguyên', 'Dương Thị Gia Linh', 'Trần Bích Ngọc',
+      'Nguyễn Trần Yến Nhi', 'Nguyễn Thanh Mai', 'Đỗ Thu Nghĩa', 'Trần Phước Khánh An',
+      'Võ Thu Thanh', 'Nguyễn Trần Lan Anh', 'Nguyễn Thị Minh Anh', 'Phạm Hoàng Tiểu Quyên',
+      'Trần Hoài Nam', 'Hồ Trương Ngọc Hạ', 'Nguyễn Thị Diệu Linh', 'Đặng Phương Nga',
+      'Nguyễn Lương Diệu Quyên', 'Phan Thị Hạnh Dung', 'Trần Kim Hân', 'Đặng Nguyễn Như Trang'
+    ];
+
+    function createPreviewSamplePhoto(labelText, primaryColor, secondaryColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${primaryColor}"/><stop offset="100%" stop-color="${secondaryColor}"/></linearGradient></defs>
+        <rect width="640" height="360" rx="20" fill="url(#bg)"/>
+        <text x="48" y="72" fill="#FBBF24" font-family="Inter, sans-serif" font-size="16" font-weight="800">AHT • DA NANG INTERNATIONAL TERMINAL (T2)</text>
+        <text x="48" y="138" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="30" font-weight="900">${labelText}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const PREVIEW_CHECKIN_PHOTO = createPreviewSamplePhoto('ẢNH NHẬN CA ĐẦU CA', '#06182B', '#103559');
+    const PREVIEW_SCENE_PHOTO = createPreviewSamplePhoto('ẢNH HIỆN TRƯỜNG CHƯA ĐẠT', '#4C0519', '#9F1239');
+
+    const SHIFTS = [
+      'Ca sáng (06:00 - 14:00)',
+      'Ca chiều (14:00 - 22:00)',
+      'Ca đêm (22:00 - 06:00)',
+      'Ca gãy (10:00 - 14:00)',
+      'Ca gãy (20:00 - 24:00)'
+    ];
+
+    const POSITIONS = [
+      { id: 'info_a', label: 'Info A', hideCounterItem: false },
+      { id: 'info_b', label: 'Info B', hideCounterItem: false },
+      { id: 'info_cl', label: 'Info CL (Khu vực CL ga đến)', hideCounterItem: true },
+      { id: 'hthk_dep', label: 'HTHK trước Departures', hideCounterItem: true },
+      { id: 'hthk_ansc', label: 'HTHK sau ANSC', hideCounterItem: true },
+      { id: 'hthk_cl', label: 'HTHK CL (Khai báo PAI)', hideCounterItem: true },
+      { id: 'hthk_public', label: 'HTHK Công Cộng (Sảnh A/B)', hideCounterItem: true },
+      { id: 'other', label: 'Vị trí khác (theo phân công của TRỰC BAN)', hideCounterItem: false }
+    ];
+
+    const INCIDENT_STATUSES = [
+      { id: 'none', label: 'Không phát sinh sự cố' },
+      { id: 'resolved', label: 'Đã xong' },
+      { id: 'pending', label: 'Chưa xong (Chuyển ca sau)' }
+    ];
+
+    const POSITION_SPECIFICS = {
+      info_a: { item5Title: 'Trang thiết bị tại quầy Info A & Tài liệu chuyến bay', item5Desc: 'Máy tính Info A, sạc, chuột, điện thoại nội bộ, tài liệu chuyến bay.', item6Title: 'Hướng dẫn thông tin chung tại Info A', item6Desc: 'Tiếp nhận câu hỏi, tra cứu chuyến bay khu vực cánh A.', item7Title: 'Phối hợp điều hướng cánh A', item7Desc: 'Định hướng hành khách đúng luồng thủ tục.' },
+      info_b: { item5Title: 'Trang thiết bị tại quầy Info B & Tài liệu chuyến bay', item5Desc: 'Máy tính Info B, sạc, chuột, điện thoại nội bộ, tài liệu chuyến bay.', item6Title: 'Hướng dẫn thông tin chung tại Info B', item6Desc: 'Tiếp nhận câu hỏi, tra cứu chuyến bay khu vực cánh B.', item7Title: 'Phối hợp điều hướng cánh B', item7Desc: 'Định hướng hành khách đúng luồng thủ tục.' },
+      info_cl: { item5Title: 'Kiểm tra CCDC & cọc line ga đến', item5Desc: 'Kiểm tra CCDC hỗ trợ và cọc giăng line Hải quan.', item6Title: 'Xếp line Hải quan ga đến', item6Desc: 'Sắp xếp hàng chờ thông thoáng.', item7Title: 'Phối hợp Hải quan phân luồng', item7Desc: 'Mở thêm line khi khách tăng cao.' },
+      hthk_dep: { item5Title: 'Kiểm tra CCDC & cọc line Departures', item5Desc: 'Rà soát CCDC và cọc line trước an ninh/xuất cảnh.', item6Title: 'Trực line Ưu tiên & phân luồng', item6Desc: 'Hướng dẫn khách giờ cao điểm.', item7Title: 'Hỗ trợ đặc biệt & CACK', item7Desc: 'Liên hệ CACK khi có vướng mắc.' },
+      hthk_ansc: { item5Title: 'Kiểm tra CCDC sau soi chiếu ANSC', item5Desc: 'Rà soát CCDC, bảng chỉ dẫn, khu vực hành lý.', item6Title: 'Định hướng khu cách ly', item6Desc: 'Hướng dẫn Gates, Lounge, Duty Free.', item7Title: 'Xử lý thất lạc & y tế', item7Desc: 'Hỗ trợ thất lạc tư trang hoặc y tế khẩn cấp.' },
+      hthk_cl: { item5Title: 'Kiểm tra thiết bị PAI & cọc line CL', item5Desc: 'Rà soát thiết bị khai báo PAI đầu ca.', item6Title: 'Điều tiết hàng chờ CACK nhập cảnh', item6Desc: 'Duy trì trật tự hàng chờ.', item7Title: 'Hỗ trợ PAI & chống ùn tắc ziczac', item7Desc: 'Hướng dẫn khai báo PAI cho khách.' },
+      hthk_public: { item5Title: 'Kiểm tra CCDC & màn hình FIDS', item5Desc: 'Kiểm tra FIDS và ghế ngồi sảnh công cộng.', item6Title: 'Sắp xếp cọc line CACK xuất cảnh', item6Desc: 'Đảm bảo thông thoáng trong/ngoài line.', item7Title: 'Hướng dẫn khách Sảnh A/B', item7Desc: 'Định hướng check-in, đổi tiền, sim, lối ra.' },
+      other: { item5Title: 'Tiếp nhận CCDC theo TRỰC BAN', item5Desc: 'Rà soát vệ sinh & CCDC khu vực được giao.', item6Title: 'Hỗ trợ điểm nóng theo điều động', item6Desc: 'Hỗ trợ check-in, băng chuyền, đoàn khách.', item7Title: 'Xử lý tình huống đột xuất', item7Desc: 'Phối hợp các bộ phận theo chỉ đạo Trực ban.' }
+    };
+
+    function loadStaffRoster() {
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(DEFAULT_PAT_ROSTER));
+          return [...DEFAULT_PAT_ROSTER];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PAT_ROSTER];
+      } catch { return [...DEFAULT_PAT_ROSTER]; }
+    }
+    function saveStaffRoster(list) {
+      const cleaned = Array.from(new Set((list || []).map(x => String(x || '').trim()).filter(Boolean)));
+      localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(cleaned));
+      return cleaned;
+    }
+
+    let PAT_STAFF_LIST = loadStaffRoster();
+    let isIntroLampOn = true;
+
+    function getTodayISO() { return new Date().toISOString().slice(0, 10); }
+    function getSuggestedShiftByCurrentTime() {
+      const h = new Date().getHours();
+      if (h >= 6 && h < 14) return SHIFTS[0];
+      if (h >= 14 && h < 22) return SHIFTS[1];
+      return SHIFTS[2];
+    }
+    function getNowTimestampVN() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(now.getHours())}:${pad(now.getMinutes())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+    }
+
+    function getDefaultState() {
+      const checklist = {};
+      for (let i = 1; i <= 10; i++) checklist[i] = { status: null, note: '', scenePhoto: '' };
+      return {
+        activeStep: 1,
+        staffSelect: PAT_STAFF_LIST[0] || '',
+        customStaffName: '',
+        shiftDate: getTodayISO(),
+        shift: getSuggestedShiftByCurrentTime(),
+        positionId: 'info_a',
+        customPosition: '',
+        checkInUniform: true,
+        checkinPhoto: PREVIEW_CHECKIN_PHOTO,
+        checklist,
+        carryoverActions: {},
+        incidentStatus: 'none',
+        incidentDetail: '',
+        handoverSummary: '',
+        confirmedAt: null,
+        exportedCarryoverIds: []
+      };
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch { return getDefaultState(); }
+    }
+    function saveState(showToastMsg = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (showToastMsg) showToast('Đã lưu tự động');
+      updateAllDerivedUI();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function getEffectiveStaffName() { return state.staffSelect === '__OTHER__' ? state.customStaffName.trim() : (state.staffSelect || ''); }
+    function getEffectivePositionLabel() {
+      if (state.positionId === 'other') return state.customPosition.trim() ? `Vị trí khác (TRỰC BAN: ${state.customPosition.trim()})` : 'Vị trí khác';
+      return (POSITIONS.find(p => p.id === state.positionId) || POSITIONS[0]).label;
+    }
+
+    function getChecklistItems() {
+      const posObj = POSITIONS.find(p => p.id === state.positionId) || POSITIONS[0];
+      const spec = POSITION_SPECIFICS[state.positionId] || POSITION_SPECIFICS.info_a;
+      const raw = [
+        { id: 1, group: 'A', title: 'Tác phong & Hiện diện đầu ca', desc: 'Có mặt đúng giờ, đồng phục AHT & thẻ đeo chỉnh tề.' },
+        ...(!posObj.hideCounterItem ? [{ id: 2, group: 'A', title: 'Quầy thông tin / Bàn trực', desc: 'Sạch sẽ, gọn gàng, đủ tài liệu & thiết bị.' }] : []),
+        { id: 3, group: 'A', title: 'Hệ thống cọc giăng line & Bảng chỉ dẫn', desc: 'Thẳng hàng, đúng luồng, bảng hiệu rõ ràng.' },
+        { id: 4, group: 'A', title: 'Khu vực xung quanh & Màn hình FIDS', desc: 'Thông thoáng, FIDS hiển thị bình thường.' },
+        { id: 5, group: 'A', title: spec.item5Title, desc: spec.item5Desc },
+        { id: 6, group: 'B', title: spec.item6Title, desc: spec.item6Desc },
+        { id: 7, group: 'B', title: spec.item7Title, desc: spec.item7Desc },
+        { id: 8, group: 'B', title: 'Điều tiết & phân luồng khách chung', desc: 'Hướng dẫn khách di chuyển trật tự.' },
+        { id: 9, group: 'B', title: 'Hỗ trợ Kiosk tự phục vụ SCK & SBD', desc: 'Kiểm tra màn hình, giấy in & hỗ trợ khách.' },
+        { id: 10, group: 'B', title: 'Kiểm soát & xử lý sự cố trong ca', desc: 'Ghi nhận & xử lý hoặc bàn giao rõ ràng.' }
+      ];
+      const filtered = state.positionId === 'hthk_public' ? raw : raw.filter(i => i.id !== 9);
+      return filtered.map((item, idx) => ({ ...item, displayNum: idx + 1 }));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('opacity-0'), 2300);
+    }
+
+    function toggleIntroLamp() {
+      isIntroLampOn = !isIntroLampOn;
+      const gate = document.getElementById('intro-login-gate');
+      gate.classList.toggle('lamp-on', isIntroLampOn);
+      gate.classList.toggle('lamp-off', !isIntroLampOn);
+      document.getElementById('lamp-toggle-label').textContent = isIntroLampOn ? 'TẮT ĐÈN MÀN HÌNH' : 'MỞ ĐÈN MÀN HÌNH';
+    }
+
+    function handleIntroBgFileUpload(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const bgEl = document.getElementById('intro-helpy-bg');
+        bgEl.style.backgroundImage = `url("${e.target.result}")`;
+        try { localStorage.setItem(INTRO_BG_STORAGE_KEY, e.target.result); } catch {}
+        showToast('Đã cập nhật ảnh nền');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleIntroLoginSubmit(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsernameInput').value.trim();
+      const password = document.getElementById('loginPasswordInput').value.trim();
+      if (!username) { showToast('Vui lòng nhập Tên đăng nhập!'); return; }
+      if (!password) { showToast('Vui lòng nhập Mật khẩu!'); return; }
+      if (PAT_STAFF_LIST.includes(username)) { state.staffSelect = username; state.customStaffName = ''; }
+      else { state.staffSelect = '__OTHER__'; state.customStaffName = username; }
+      renderStaffDropdowns();
+      saveState(false);
+      const gate = document.getElementById('intro-login-gate');
+      gate.classList.add('gate-exit');
+      setTimeout(() => gate.classList.add('hidden'), 400);
+      showToast(`Xin chào ${username}`);
+    }
+
+    function renderStaffDropdowns() {
+      const sel = document.getElementById('staffSelect');
+      sel.innerHTML = `<option value="">-- Chọn người giao ca --</option>` +
+        PAT_STAFF_LIST.map(n => `<option value="${escapeHtml(n)}" ${state.staffSelect === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') +
+        `<option value="__OTHER__" ${state.staffSelect === '__OTHER__' ? 'selected' : ''}>Khác (Nhập tên thủ công)...</option>`;
+      document.getElementById('custom-staff-wrapper').classList.toggle('hidden', state.staffSelect !== '__OTHER__');
+    }
+
+    function renderShiftOptions() {
+      document.getElementById('shift-options').innerHTML = SHIFTS.map(sh => `
+        <button type="button" onclick="selectShift('${sh}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border text-left ${state.shift === sh ? 'bg-aht-navy text-white border-aht-navy' : 'bg-slate-50 text-slate-700 border-slate-200'}">${sh}</button>
+      `).join('');
+    }
+    function selectShift(sh) { state.shift = sh; renderShiftOptions(); saveState(true); }
+
+    function renderPositionOptions() {
+      document.getElementById('position-options').innerHTML = POSITIONS.map(p => `
+        <button type="button" onclick="selectPosition('${p.id}')" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border text-left ${state.positionId === p.id ? 'bg-aht-navy/5 text-aht-navy border-aht-navy ring-1 ring-aht-navy' : 'bg-white text-slate-700 border-slate-200'}">${p.label}</button>
+      `).join('');
+      const posObj = POSITIONS.find(p => p.id === state.positionId);
+      const hideCounter = Boolean(posObj?.hideCounterItem);
+      document.getElementById('position-rule-notice').classList.toggle('hidden', !hideCounter);
+      if (hideCounter) document.getElementById('hidden-counter-remaining-count').textContent = getChecklistItems().length;
+      document.getElementById('custom-position-wrapper').classList.toggle('hidden', state.positionId !== 'other');
+    }
+    function selectPosition(id) { state.positionId = id; renderPositionOptions(); renderChecklist(); saveState(true); }
+
+    function renderIncidentStatuses() {
+      document.getElementById('incident-status-options').innerHTML = INCIDENT_STATUSES.map(s => `
+        <button type="button" onclick="selectIncidentStatus('${s.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border ${state.incidentStatus === s.id ? 'bg-aht-navy text-white border-aht-navy' : 'bg-slate-50 text-slate-700 border-slate-200'}">${s.label}</button>
+      `).join('');
+    }
+    function selectIncidentStatus(id) { state.incidentStatus = id; renderIncidentStatuses(); saveState(true); }
+
+    function setChecklistStatus(id, status) {
+      const entry = state.checklist[id] || { status: null, note: '', scenePhoto: '' };
+      entry.status = entry.status === status ? null : status;
+      if (entry.status === 'fail' && !entry.scenePhoto) entry.scenePhoto = PREVIEW_SCENE_PHOTO;
+      state.checklist[id] = entry;
+      renderChecklist();
+      saveState(true);
+    }
+    function setChecklistNote(id, val) {
+      state.checklist[id] = { ...(state.checklist[id] || {}), note: val };
+      saveState(false);
+    }
+
+    function renderChecklist() {
+      const items = getChecklistItems();
+      document.getElementById('checklist-pos-label').textContent = getEffectivePositionLabel();
+      document.getElementById('checklist-total-title').textContent = items.length;
+      const cardHtml = item => {
+        const entry = state.checklist[item.id] || { status: null, note: '', scenePhoto: '' };
+        return `
+          <div class="bg-white rounded-2xl border p-3.5 sm:p-4 space-y-2.5">
+            <div class="font-bold text-xs sm:text-sm text-slate-900">${item.displayNum}. ${item.title}</div>
+            <p class="text-[11px] sm:text-xs text-slate-500">${item.desc}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setChecklistStatus(${item.id}, 'pass')" class="py-2.5 rounded-xl text-xs font-bold border ${entry.status === 'pass' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">Đạt</button>
+              <button type="button" onclick="setChecklistStatus(${item.id}, 'fail')" class="py-2.5 rounded-xl text-xs font-bold border ${entry.status === 'fail' ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">Chưa đạt</button>
+            </div>
+            <input type="text" value="${escapeHtml(entry.note || '')}" oninput="setChecklistNote(${item.id}, this.value)" placeholder="Ghi chú / lý do chưa đạt..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>`;
+      };
+      document.getElementById('checklist-group-a').innerHTML = items.filter(i => i.group === 'A').map(cardHtml).join('');
+      document.getElementById('checklist-group-b').innerHTML = items.filter(i => i.group === 'B').map(cardHtml).join('');
+    }
+
+    function updatePhotoPreviews() {
+      const hasPhoto = Boolean(state.checkinPhoto);
+      document.getElementById('checkin-photo-empty').classList.toggle('hidden', hasPhoto);
+      document.getElementById('checkin-photo-preview-box').classList.toggle('hidden', !hasPhoto);
+      if (hasPhoto) document.getElementById('checkin-photo-img').src = state.checkinPhoto;
+      document.getElementById('readiness-checkin-photo').innerHTML = hasPhoto
+        ? '<span>Ảnh nhận ca <span class="text-rose-400 font-bold">*</span>:</span><strong class="text-emerald-300">✓ Đã tải lên</strong>'
+        : '<span>Ảnh nhận ca <span class="text-rose-400 font-bold">*</span>:</span><strong class="text-rose-300">✗ Bắt buộc</strong>';
+    }
+    function removePhoto() { state.checkinPhoto = ''; updatePhotoPreviews(); saveState(true); }
+
+    function goToStep(step) {
+      state.activeStep = Number(step);
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`step-${state.activeStep}`)?.classList.remove('hidden');
+      document.querySelectorAll('.step-tab').forEach(t => {
+        const active = Number(t.dataset.step) === state.activeStep;
+        t.classList.toggle('tab-active', active);
+        t.classList.toggle('tab-inactive', !active);
+      });
+      if (state.activeStep === 5) populateSuccessScreen();
+      updateAllDerivedUI();
+      saveState(false);
+    }
+
+    function queueUnsentReport(payload) {
+      try {
+        const queue = JSON.parse(localStorage.getItem(UNSENT_QUEUE_KEY) || '[]');
+        queue.push({ queuedAt: new Date().toISOString(), payload });
+        localStorage.setItem(UNSENT_QUEUE_KEY, JSON.stringify(queue));
+      } catch {}
+    }
+
+    async function postWebhookPayload(payload) {
+      await fetch(REPORT_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function flushUnsentQueue() {
+      try {
+        const queue = JSON.parse(localStorage.getItem(UNSENT_QUEUE_KEY) || '[]');
+        if (!Array.isArray(queue) || !queue.length) return;
+        const remaining = [];
+        for (const item of queue) {
+          try {
+            await postWebhookPayload(item.payload);
+          } catch {
+            remaining.push(item);
+          }
+        }
+        localStorage.setItem(UNSENT_QUEUE_KEY, JSON.stringify(remaining));
+      } catch {}
+    }
+
+    async function sendReportToLogBaoCao(payload) {
+      try {
+        await postWebhookPayload(payload);
+        return true;
+      } catch (err) {
+        console.error('Lỗi gửi Log_BaoCao:', err);
+        queueUnsentReport(payload);
+        return false;
+      }
+    }
+
+    async function validateAndSubmitChecklist() {
+      const errors = [];
+      if (!getEffectiveStaffName()) errors.push('Chưa chọn hoặc nhập tên Người thực hiện (Bước 1)');
+      if (!state.checkinPhoto) errors.push('Thiếu Hình ảnh nhận ca bắt buộc (Bước 1)');
+      const banner = document.getElementById('step4-validation-banner');
+      if (errors.length) {
+        banner.classList.remove('hidden');
+        document.getElementById('step4-validation-list').innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+        goToStep(4);
+        showToast('Vui lòng bổ sung mục bắt buộc!');
+        return;
+      }
+      banner.classList.add('hidden');
+      state.confirmedAt = getNowTimestampVN();
+      saveState(false);
+
+      const items = getChecklistItems();
+      let passCount = 0;
+      let failCount = 0;
+      const failDetailsArr = [];
+      items.forEach(i => {
+        const st = state.checklist[i.id]?.status;
+        if (st === 'pass') passCount++;
+        if (st === 'fail') {
+          failCount++;
+          failDetailsArr.push(`Mục ${i.displayNum} - ${i.title}: ${state.checklist[i.id]?.note || 'Chưa đạt'}`);
+        }
+      });
+
+      const incidentObj = INCIDENT_STATUSES.find(s => s.id === state.incidentStatus);
+      const logPayload = {
+        spreadsheetId: REPORT_SPREADSHEET_ID,
+        sheetName: REPORT_SHEET_TAB,
+        gid: REPORT_SHEET_GID,
+        submittedAt: state.confirmedAt,
+        shiftDate: state.shiftDate,
+        shift: state.shift,
+        staffName: getEffectiveStaffName(),
+        position: getEffectivePositionLabel(),
+        uniformOk: Boolean(state.checkInUniform),
+        passCount,
+        totalCount: items.length,
+        failCount,
+        failDetails: failDetailsArr.join(' | '),
+        incidentStatus: incidentObj ? incidentObj.label : state.incidentStatus,
+        incidentDetail: state.incidentDetail || '',
+        handoverSummary: state.handoverSummary || '',
+        hasCheckinPhoto: Boolean(state.checkinPhoto)
+      };
+
+      showToast('Đang gửi báo cáo về Log_BaoCao...');
+      const sentOk = await sendReportToLogBaoCao(logPayload);
+
+      populateSuccessScreen();
+      const detailEl = document.getElementById('step4-submitted-detail');
+      if (detailEl) {
+        detailEl.textContent = sentOk
+          ? `Đã gửi log về tab ${REPORT_SHEET_TAB} (Sheet ID: ${REPORT_SPREADSHEET_ID}).`
+          : `Mất kết nối tạm thời — đã lưu hàng đợi cục bộ để tự gửi lại.`;
+      }
+      document.getElementById('step4-submitted-box').classList.remove('hidden');
+      goToStep(5);
+      showToast(sentOk ? 'Đã gửi báo cáo về Log_BaoCao!' : 'Đã lưu hàng đợi cục bộ');
+    }
+
+    function populateSuccessScreen() {
+      const items = getChecklistItems();
+      let pass = 0, fail = 0;
+      const failList = [];
+      items.forEach(i => {
+        const st = state.checklist[i.id]?.status;
+        if (st === 'pass') pass++;
+        if (st === 'fail') { fail++; failList.push(`• Mục ${i.displayNum} – ${i.title}: ${state.checklist[i.id]?.note || 'Chưa đạt'}`); }
+      });
+      document.getElementById('final-confirm-timestamp').textContent = `Thời gian xác nhận: ${state.confirmedAt || getNowTimestampVN()}`;
+      document.getElementById('final-staff-name').textContent = getEffectiveStaffName() || '--';
+      document.getElementById('final-position-name').textContent = getEffectivePositionLabel();
+      document.getElementById('final-shift-name').textContent = state.shift;
+      document.getElementById('final-stat-pass').textContent = pass;
+      document.getElementById('final-stat-fail').textContent = fail;
+      document.getElementById('final-stat-total').textContent = items.length;
+      document.getElementById('final-failed-and-carryover-list').innerHTML = failList.length
+        ? failList.map(x => `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">${escapeHtml(x)}</div>`).join('')
+        : `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">✓ Tất cả hạng mục ĐẠT chuẩn.</div>`;
+      document.getElementById('final-thumb-checkin').src = state.checkinPhoto || '';
+    }
+
+    function updateAllDerivedUI() {
+      const items = getChecklistItems();
+      let pass = 0, fail = 0;
+      items.forEach(i => {
+        const st = state.checklist[i.id]?.status;
+        if (st === 'pass') pass++;
+        if (st === 'fail') fail++;
+      });
+      const total = items.length;
+      const reviewed = pass + fail;
+      const pct = total ? Math.round((reviewed / total) * 100) : 0;
+      document.getElementById('header-pass-count').textContent = pass;
+      document.getElementById('header-total-count').textContent = total;
+      document.getElementById('nav-checklist-count').textContent = total;
+      document.getElementById('btn-step1-count').textContent = total;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-position-tag').textContent = `Vị trí: ${getEffectivePositionLabel()}`;
+      document.getElementById('step4-reviewed-ratio').textContent = `${reviewed}/${total} hạng mục`;
+      document.getElementById('step4-stat-reviewed').textContent = `${reviewed}/${total}`;
+      document.getElementById('step4-stat-pass').textContent = pass;
+      document.getElementById('step4-stat-fail').textContent = fail;
+      document.getElementById('site-progress-summary').textContent = `${reviewed}/${total} mục (${pct}%)`;
+      document.getElementById('site-progress-bar').style.width = `${pct}%`;
+    }
+
+    function openRosterModal() { renderRosterModalList(); document.getElementById('roster-modal').classList.remove('hidden'); }
+    function closeRosterModal() { document.getElementById('roster-modal').classList.add('hidden'); renderStaffDropdowns(); }
+    function renderRosterModalList() {
+      document.getElementById('roster-count-badge').textContent = PAT_STAFF_LIST.length;
+      document.getElementById('roster-items-list').innerHTML = PAT_STAFF_LIST.map((n, i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border text-xs">
+          <span>${escapeHtml(n)}</span>
+          <button type="button" onclick="deleteRosterName(${i})" class="text-rose-600 font-bold">Xóa</button>
+        </div>`).join('');
+    }
+    function addSingleRosterName() {
+      const inp = document.getElementById('newRosterNameInput');
+      if (!inp.value.trim()) return;
+      PAT_STAFF_LIST = saveStaffRoster([...PAT_STAFF_LIST, inp.value.trim()]);
+      inp.value = '';
+      renderRosterModalList();
+    }
+    function importBulkRosterNames() {
+      const ta = document.getElementById('bulkRosterTextarea');
+      const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) return;
+      PAT_STAFF_LIST = saveStaffRoster([...PAT_STAFF_LIST, ...lines]);
+      ta.value = '';
+      renderRosterModalList();
+    }
+    function deleteRosterName(i) { PAT_STAFF_LIST.splice(i, 1); PAT_STAFF_LIST = saveStaffRoster(PAT_STAFF_LIST); renderRosterModalList(); }
+    function resetDefaultRoster() { PAT_STAFF_LIST = saveStaffRoster(DEFAULT_PAT_ROSTER); renderRosterModalList(); }
+
+    function startNewChecklistSession() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      document.getElementById('step4-submitted-box').classList.add('hidden');
+      initAppUI();
+      goToStep(1);
+    }
+    function navigateBackToHome() {
+      if (window.top && window.top !== window) goToStep(1);
+      else window.location.href = GOOGLE_SITES_HOME_URL;
+    }
+
+    function initAppUI() {
+      renderStaffDropdowns();
+      renderShiftOptions();
+      renderPositionOptions();
+      renderIncidentStatuses();
+      renderChecklist();
+      updatePhotoPreviews();
+      updateAllDerivedUI();
+      document.getElementById('shiftDate').value = state.shiftDate;
+      document.getElementById('customStaffName').value = state.customStaffName;
+      document.getElementById('customPosition').value = state.customPosition;
+      document.getElementById('checkInUniform').checked = state.checkInUniform;
+      document.getElementById('incidentDetail').value = state.incidentDetail;
+      document.getElementById('handoverSummary').value = state.handoverSummary;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedBg = localStorage.getItem(INTRO_BG_STORAGE_KEY);
+      if (savedBg) document.getElementById('intro-helpy-bg').style.backgroundImage = `url("${savedBg}")`;
+      document.getElementById('loginStaffDatalist').innerHTML = PAT_STAFF_LIST.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      initAppUI();
+      flushUnsentQueue();
+
+      document.getElementById('staffSelect').addEventListener('change', e => { state.staffSelect = e.target.value; renderStaffDropdowns(); saveState(true); });
+      document.getElementById('customStaffName').addEventListener('input', e => { state.customStaffName = e.target.value; saveState(false); });
+      document.getElementById('shiftDate').addEventListener('change', e => { state.shiftDate = e.target.value; saveState(true); });
+      document.getElementById('customPosition').addEventListener('input', e => { state.customPosition = e.target.value; saveState(false); });
+      document.getElementById('checkInUniform').addEventListener('change', e => { state.checkInUniform = e.target.checked; saveState(true); });
+      document.getElementById('incidentDetail').addEventListener('input', e => { state.incidentDetail = e.target.value; saveState(false); });
+      document.getElementById('handoverSummary').addEventListener('input', e => { state.handoverSummary = e.target.value; saveState(false); });
+      document.getElementById('checkinPhotoInput').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => { state.checkinPhoto = ev.target.result; updatePhotoPreviews(); saveState(true); };
+        r.readAsDataURL(file);
+      });
+      document.querySelectorAll('.step-tab').forEach(btn => btn.addEventListener('click', () => goToStep(Number(btn.dataset.step))));
+      document.getElementById('btn-mark-all-pass').addEventListener('click', () => {
+        getChecklistItems().forEach(i => { state.checklist[i.id] = { ...(state.checklist[i.id] || {}), status: 'pass' }; });
+        renderChecklist(); saveState(true);
+      });
+      document.getElementById('btn-submit-checklist').addEventListener('click', validateAndSubmitChecklist);
+      document.getElementById('btn-start-new-checklist').addEventListener('click', startNewChecklistSession);
+      document.getElementById('btn-back-to-home').addEventListener('click', navigateBackToHome);
+      document.getElementById('btn-open-reset').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('hidden'));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => document.getElementById('reset-modal').classList.add('hidden'));
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        startNewChecklistSession();
+        document.getElementById('reset-modal').classList.add('hidden');
+        showToast('Đã làm mới dữ liệu ca trực!');
+      });
+      goToStep(state.activeStep || 1);
+    });
+  </script>
+</body>
+</html>
